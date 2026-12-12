@@ -1,41 +1,81 @@
-# CodeLearn v7
+# CodeLearn
 
-Open `index.html` in any browser. No install and no internet needed.
+Static website (no build step). Open `index.html` or host the folder on GitHub Pages.
 
-Pages: index (home), pretest, lessons, lab (code lab), assessment, teacher (curriculum documentation).
-Progress, code, feedback and the improvement plan are saved in the browser and shared across pages.
-Before presenting, edit the evidence and the improvement plan on the teacher page.
+Pages: Home, Pre-test, Lessons (15 parts: HTML, CSS, JavaScript), Code Quest (3 towers x 50 floors), Assessment.
 
-Pre-test: each learner takes it once before the lessons. The assessment and teacher pages then show pre-test vs post-test scores per outcome. Data is saved per device; use "Download class data" on the teacher page to collect each device's results.
+Code Quest is a pixel battle: write the code, press Attack, and your Soldier fights a monster. A wrong answer lets the monster strike back. Hints are a 3-step ladder. Sprites live in `assets/sprites` (credits in `assets/CREDITS.txt`).
 
-Sending data to your Google Sheet: follow SHEET-SETUP.md (about 5 minutes). Results land in one row per learner. If a learner is offline, results wait on the device and send automatically once the internet is back.
+Folders: `css/` (style, fx, learner-tools, quest), `js/` (script, parts, towers, hints, quest, learner-tools, fx), `apps-script/` (Google Sheets receiver, see `SHEET-SETUP.md`).
 
+Progress is saved in the browser. The offline cache is in `service-worker.js`: bump `CACHE` when you change files.
 
-Changes in v10: Code Quest now has an SVG knight hero (grows with level) and four unique animated monsters (Title Goblin, Link Phantom, Media Beast, Web Guardian) with attack, hurt, taunt and defeat animations.
+## Maintenance update (v20)
 
-Changes in v4: each lesson has a try-it practice editor; lesson quick checks have 3 options; Lesson 2 has a think-pair-share prompt; assessment and pre-test Q5 now measure Outcome 3 (why plan structure first).
+- Synchronized the top progress meter with the learner dashboard, including the 150 tower floors and practical profile challenge.
+- Updated the recommended next step so learners are directed to the practical challenge before returning to tower practice.
+- Improved offline handling: missing scripts, stylesheets, and images no longer receive the home page as a fallback response.
+- Bumped the service-worker cache name so browsers can install the updated files.
+- Checked JavaScript syntax, local HTML references, duplicate HTML IDs, and CSS asset paths.
 
-Changes in v5 (testing and resetting):
-- The site starts clean: it uses a new save slot, so test answers from older versions are ignored.
-- Class log: every learner's pre-test and post-test is kept on the device (teacher page > "Class log on this device"), even after progress is reset.
-- "Done. Next learner" button appears after the pre-test and after the assessment. It clears the current learner so the next person starts fresh. Scores stay in the class log.
-- Post-test on a reset or shared device asks for the learner's full name and finds their pre-test by name (not case-sensitive). Use the same name both times.
-- Teacher page: "Reset for next learner" (keeps the class log), "Download class log (CSV)", and "Erase everything" (wipes the log too, asks first).
-
-Before the real class: test as yourself, then press Erase everything on the teacher page so no test scores are left in the log.
+The project is intentionally kept as a static site with no build step. The Apps Script folder and setup guide are retained because they support the optional teacher Google Sheets integration. All JavaScript and CSS files are referenced by the site pages, so no entire source files were removed as unused.
 
 
-Curriculum problem alignment
-- Chosen problem: #2 – Students lack hands-on opportunities in an ICT lesson.
-- Topic: Basic HTML / Web Development.
-- CodeLearn addresses the problem through live HTML practice, missions, automatic checks, and assessment.
+## v25: student codes and progress sync
 
+- Learners identify with a student code instead of a first name.
+- `js/sync.js` sends lesson, mission, tower-floor and assessment progress to a **Progress** tab in the teacher Google Sheet (see `SHEET-SETUP.md`). The Apps Script must be redeployed.
+- "Done. Next learner" clears the device for the next student.
 
-Changes in v12 (style layer, additive):
-- New files: css/fx.css and js/fx.js, linked from every page. Delete both (and the two tags in each HTML head) to go back to v11.
-- Style switcher (top right): Default, Neon glow, Glassmorphism, Neo-brutalism, Blueprint, Retro VHS. The choice is remembered per device.
-- Kinetic headline (words animate in), particle network background (reacts to the mouse), scroll reveal, 3D card tilt, button shine.
-- Everything respects "reduce motion". Particles pause when the tab is hidden.
-- Fixed: the Learn > Try > Build > Check > Improve chips were unreadable in dark mode.
+## v26: new monsters
 
-v12.1 (clean-up): all emoji and font check marks replaced with drawn icons; two-row header on phones and tablets; 44px tap targets; 16px form text so iPhones do not zoom on focus; notch/safe-area support; fallbacks for older browsers; print stylesheet.
+- Added Demon_A and Blood Monster_A (Tiny RPG Character Asset Pack 02) as enemies in `assets/sprites` (`d*` = demon, `b*` = blood monster; i/a/h/d = idle/attack/hurt/death).
+- Floors rotate orc, soldier, demon, blood monster. Boss floors use the demon (10, 30, 50 = final boss) and the blood monster (20, 40).
+- Credits added to `assets/CREDITS.txt`. Check the pack license on itch.io before publishing.
+
+## v27: painted backgrounds
+
+- Each tower has three scenes, one per difficulty zone (floors 1-20, 21-40, 41-50), in `assets/bg/<tower>-<zone>.webp`: HTML = meadow, pine forest, dark forest; CSS = sky meadow, mountain, aurora night; JavaScript = valley, rocks, coast.
+- `BY` in `js/quest.js` sets how far down each picture the arena window sits.
+- Demon and Blood Monster sprites now match monster names (Imp, Fiend, Gargoyle = demon; Slime, Leech, Kraken, Hydra = blood monster). Other names rotate through orc, soldier, demon and blood monster.
+- Credits are in `assets/CREDITS.txt`. The CraftPix and Eder Muniz licenses require credit and do not allow re-distributing the image files, so do not publish the `assets/bg` folder as a download.
+
+## v28: bigger arena
+
+- The Code Quest arena is taller (about 285px on short laptop screens, up to about 470px on tall screens, 300px on phones) so the painted backgrounds show more of the scene.
+- Characters scale up with the arena (`sc()` in `js/quest.js`). The Attack bar stays sticky at the bottom, so the controls stay reachable.
+
+## v29: learning support and editor usability
+
+- Added an optional expanded editor mode to the shared learner editor tools; Escape closes it.
+- Added contextual learning tips after an incorrect Code Quest attempt, based on common HTML, CSS, and JavaScript error types.
+- Existing undo/redo, line numbers, copy/select, practical profile challenge, preferences, achievements, and Google Sheets progress sync remain in place.
+
+## v30
+
+- 12-item pre/post tests (HTML 4, CSS 3, JavaScript 3, Planning 2). Only the first post-test attempt counts.
+- v31: pixel-art logo, background and buttons; the "Send to teacher" button was removed.
+- New logo, missions at HTML floors 5/10/15, practical check and Next learner fixes.
+- Results go to Google Sheets. Redeploy `apps-script/Code.gs` (new Results12 tab).
+
+## v43: final cleanup and validation
+
+- Removed the unused six-frame `assets/wizard.png`; the lesson narrator uses `assets/wizard-single.png`.
+- Fixed the animated lesson Pause/Resume control so it pauses/resumes browser speech synthesis as well as MP3 playback.
+- Added wizard expression icons to the offline precache and bumped the service-worker cache to `codelearn-v43`.
+- Rechecked JavaScript and Apps Script syntax, all five HTML pages, duplicate HTML IDs, local HTML/CSS asset references, and service-worker precache paths.
+- CSS selectors that appear more than once were retained where they are intentional cascade, breakpoint, or page-state overrides.
+
+## v44: teacher records and completion certificate
+
+- Added a teacher class-record view for pre-test/post-test results stored in this browser, with CSV export.
+- Added a printable CodeLearn completion certificate, unlocked only after all lessons, core quests, tower floors, assessment, and practical challenge are complete.
+- The teacher records view clearly identifies its local-only scope; it is not a live Google Sheets report or an authenticated teacher portal.
+- Added responsive table and action styling for small screens. Existing student progress, lessons, game assets, and Sheets integration are retained.
+
+## Teacher records access (v45)
+- A separate **Teacher records** button appears in the top navigation on the CodeLearn pages.
+- Select it and enter the default passcode: `TABANG-TEACHER-2026`.
+- Teacher records are currently read from the local browser storage (`codelearn.log`) and can be exported as CSV.
+- Change `TEACHER_PASSCODE` near the top of `js/learner-tools.js` before sharing the project.
+- Important: this is a front-end passcode gate only. It is not secure authentication because the passcode is present in client-side JavaScript. Do not use it to protect confidential student data on a public deployment. For real protection, connect teacher login and records to a server-side authentication system.

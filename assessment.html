@@ -1,14 +1,63 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="CodeLearn: a hands-on HTML mini-curriculum for BTLED-ICT learners.">
-<meta name="theme-color" content="#0a64d8"><title>Assessment | CodeLearn</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/fx.css"><script src="js/fx.js"></script></head>
-<body><div class="blobs" aria-hidden="true"><i></i><i></i></div>
-<header class="bar"><a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span>CodeLearn</a>
-<nav aria-label="Main"><a href="index.html">Home</a><a href="pretest.html">Pre-test</a><a href="lessons.html">Lessons</a><a href="lab.html">Code lab</a><a href="assessment.html" aria-current="page">Assessment</a><a href="teacher.html">For teachers</a></nav>
-<div class="meter" title="Your progress"><span id="pText">0%</span><i><b id="pBar"></b></i></div></header>
-<main><div class="pagehead"><h1>Assessment</h1><p>Answer all five questions. You will see which learning outcome each one measures.</p></div><section id="check" class="sec">
-  <form id="quiz" class="card" novalidate></form>
-  <div id="result" class="result" role="status" tabindex="-1"></div>
-<div id="compare" class="result" style="margin-top:1rem"></div>
-</section></main><footer><b>CodeLearn</b> · Curriculum Development and Evaluation · BTLED-ICT</footer>
-<script src="js/script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="CodeLearn: a hands-on HTML mini-curriculum for BTLED-ICT learners." />
+    <meta name="theme-color" content="#0a64d8" />
+    <title>Assessment | CodeLearn</title>
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/learner-tools.css" />
+    <link rel="stylesheet" href="css/fx.css" />
+    <link rel="stylesheet" href="css/pixel.css" />
+    <script src="js/fx.js"></script>
+    <script src="js/sync.js"></script>
+  </head>
+
+  <body>
+    <header class="bar">
+      <a class="brand" href="index.html"
+        ><img
+          src="assets/logo.svg"
+          width="30"
+          height="30"
+          alt=""
+          style="margin-right: 0.5rem; vertical-align: middle" />CodeLearn</a
+      >
+      <nav aria-label="Main">
+        <a href="index.html">Home</a><a href="pretest.html">Pre-test</a
+        ><a href="lessons.html">Lessons</a><a href="lab.html">Code Quest</a
+        ><a href="assessment.html" aria-current="page">Assessment</a>
+      </nav>
+      <div class="meter" title="Your progress">
+        <span id="pText">0%</span><i><b id="pBar"></b></i>
+      </div>
+    </header>
+    <main>
+      <div class="pagehead">
+        <h1>Assessment</h1>
+        <p>
+          Answer all 12 questions. You will see which learning outcome each one
+          measures.
+        </p>
+      </div>
+      <section id="check" class="sec">
+        <form id="quiz" class="card" novalidate></form>
+        <div id="result" class="result" role="status" tabindex="-1"></div>
+        <div id="compare" class="result" style="margin-top: 1rem"></div>
+      </section>
+    </main>
+    <footer>
+      <span class="foot-hero" aria-hidden="true"></span><b>CodeLearn</b> ·
+      Curriculum Development and Evaluation · BTLED-ICT
+    </footer>
+    <script src="js/parts.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/learner-tools.js"></script>
+  </body>
+</html>
