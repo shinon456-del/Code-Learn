@@ -1,0 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap");
+body{background:#e8f2f7 url(../assets/bg/site-day.svg) repeat-x bottom center/960px 320px fixed!important;min-height:100vh}
+body.cl-force-dark{background-color:#141a33!important;background-image:url(../assets/bg/site-night.svg)!important}
+@media (prefers-color-scheme:dark){body:not(.cl-force-light){background-color:#141a33!important;background-image:url(../assets/bg/site-night.svg)!important}}
+.brand,.btn{font-family:"Pixelify Sans",ui-monospace,monospace!important;letter-spacing:0}
+.card,.path,.track,.stats>div,.callout,.demo,.pagehead,.cl-guide-inner,.result.show,.tw,.tw-card,.cl-practical,.cl-dash-panel,.heroText{border-radius:0!important;border:2px solid #7b86a3!important;box-shadow:3px 3px 0 rgba(27,35,64,.15)!important}
+.pagehead,.heroText,main .sec>h2{background:var(--card,#fff);padding:1rem!important}
+@media (prefers-color-scheme:dark){body:not(.cl-force-light) :is(.pagehead,.heroText,main .sec>h2){background:#1d2440;color:#fff}}
+body.cl-force-dark :is(.pagehead,.heroText,main .sec>h2){background:#1d2440;color:#fff}
+.btn,.tab,.cl-tool-btn,.opt{border-radius:0!important;border:2px solid #7b86a3!important;box-shadow:2px 2px 0 #7b86a3}
+.btn:active,.tab:active,.cl-tool-btn:active,.opt:active{transform:translate(3px,3px);box-shadow:none}
+input,textarea,iframe,.badge{border-radius:0!important}
+.brand img{image-rendering:pixelated}
+footer{background:#1b2340;color:#fff}
+.heroText h1{font-size:clamp(1.8rem,4vw,2.8rem)!important;line-height:1.2}
