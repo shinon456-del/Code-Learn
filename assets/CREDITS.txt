@@ -1,0 +1,9 @@
+Pixel art used in Code Quest:
+- Tiny RPG Character Asset Pack (Free Soldier & Orc, v2.0): hero and monster sprites.
+- Tiny RPG Character Asset Pack 02 (Free Demon_A & Blood Monster_A): the Demon and Blood Monster enemies.
+- Magic VFX Pack 1 (Sample) (c) 2026 Thundersnow Pixel: Impact and Whirlwind effects.
+- Nature Landscapes Free Pixel Art (CraftPix, https://craftpix.net/file-licenses/): background scenes for the towers. Credit required.
+- Free Pixel Art Forest by Eder Muniz (https://edermunizz.itch.io/): the forest background (HTML tower, floors 41-50). Credit required.
+Check each pack's license on itch.io before publishing the site publicly.
+- PVFX Foundry spritesheets (CC0 1.0): mage spell effects in assets/fx.
+- Monsters: "Monsters Creatures Fantasy" 1 and 2 and Hobgoblin packs (as supplied by the teacher; check each pack's license before publishing). Old wizard teacher: original_wizard_talking.gif (as supplied). Emote icons drawn for CodeLearn.
