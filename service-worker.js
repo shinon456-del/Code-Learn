@@ -1,4 +1,4 @@
-const CACHE = "codelearn-v45";
+const CACHE = "codelearn-v46";
 const CORE = [
   "./",
   "index.html",
@@ -54,6 +54,8 @@ const CORE = [
   "assets/bg/site-day.svg",
   "assets/bg/site-night.svg",
   "assets/logo.svg",
+  "favicon.ico",
+  "assets/icon-192.png",
   "assets/emo/bang.svg",
   "assets/emo/bulb.svg",
   "assets/emo/check.svg",
