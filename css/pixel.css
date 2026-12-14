@@ -58,3 +58,6 @@ footer{background:#1b2340;color:#fff}
   .tw-room .who.qhero{transform-origin:left bottom}
   .tw-room .who.foe{transform-origin:right bottom}
 }
+
+/* sprite frames are larger than their boxes; stop them stealing taps from neighbouring cards */
+.fr{pointer-events:none}
