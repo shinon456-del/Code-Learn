@@ -49,3 +49,12 @@ footer{background:#1b2340;color:#fff}
   .tw-map{grid-template-columns:repeat(5,1fr);gap:.6rem}
   .tw-map button{min-height:46px;font-size:.9rem}
 }
+
+/* Phone arena: name box beside the floor sign, smaller characters so they don't crowd */
+@media (max-width:700px){
+  .tw-room .qb{left:auto;right:8px;top:8px;transform:none;width:46%}
+  .tw-room .tw-sign{left:8px;top:8px}
+  .tw-room .who{scale:.75}
+  .tw-room .who.qhero{transform-origin:left bottom}
+  .tw-room .who.foe{transform-origin:right bottom}
+}
