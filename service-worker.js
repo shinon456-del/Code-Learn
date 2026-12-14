@@ -1,4 +1,4 @@
-const CACHE = "codelearn-v48";
+const CACHE = "codelearn-v49";
 const CORE = [
   "./",
   "index.html",
