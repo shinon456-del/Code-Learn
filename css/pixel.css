@@ -13,3 +13,39 @@ input,textarea,iframe,.badge{border-radius:0!important}
 .brand img{image-rendering:pixelated}
 footer{background:#1b2340;color:#fff}
 .heroText h1{font-size:clamp(1.8rem,4vw,2.8rem)!important;line-height:1.2}
+
+/* ===== Bug fixes ===== */
+/* .btn set display, which made "hidden" buttons (Climb, Run code) show anyway */
+[hidden]{display:none!important}
+/* a filled transform animation trapped the "Expand editor" full-screen view inside its section */
+.sec{animation-fill-mode:backwards}
+/* keep line numbers lined up with long lines of code */
+.cl-editor-wrap textarea{white-space:pre;overflow:auto}
+
+/* ===== Phones: more breathing room, bigger tap targets ===== */
+@media (max-width:760px){
+  html{scroll-padding-top:0}
+  .bar{position:static;gap:.75rem;padding:.75rem}
+  .bar nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;overflow:visible}
+  .bar nav a{flex:1 1 28%;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 .5rem;border:1px solid var(--line);background:var(--card);font-size:.9rem}
+  .cl-tools{order:2;width:100%;margin:0;gap:.5rem}
+  .cl-tool-btn{flex:1;min-height:44px}
+  .sec{padding:1.5rem .75rem}
+  .btn{min-height:48px;justify-content:center}
+  .row{gap:.85rem}
+  .opts{gap:.75rem}
+  .cl-edit-tools{gap:.6rem;margin:.75rem 0}
+  .cl-edit-tools button{flex:1 1 40%;min-height:44px}
+
+  /* Code Quest */
+  #game:not([hidden]) .tw{padding:.75rem}
+  #game:not([hidden]) .tw-task{padding:.85rem;margin:.9rem 0;line-height:1.6}
+  #game:not([hidden]) .tw-hb{padding:.85rem;margin:.9rem 0}
+  #game:not([hidden]) .tw-sub{position:static;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:.9rem 0;margin:.5rem 0}
+  #game:not([hidden]) .tw-sub .btn{min-height:48px;padding:.6rem .5rem;text-align:center}
+  #game:not([hidden]) :is(#atk,#up){grid-column:1/-1}
+  #game:not([hidden]) .tw-lab{gap:1rem}
+  .tw-bd{gap:.6rem;margin:.75rem 0}
+  .tw-map{grid-template-columns:repeat(5,1fr);gap:.6rem}
+  .tw-map button{min-height:46px;font-size:.9rem}
+}
