@@ -1,4 +1,4 @@
-const CACHE = "codelearn-v56";
+const CACHE = "codelearn-v57";
 const CORE = [
   "./",
   "index.html",
@@ -13,42 +13,6 @@ const CORE = [
   "js/fx.js",
   "js/sync.js",
   "assets/wizard-single.png",
-  "assets/mon/goblini.png",
-  "assets/mon/goblina.png",
-  "assets/mon/goblinh.png",
-  "assets/mon/goblind.png",
-  "assets/mon/skeletoni.png",
-  "assets/mon/skeletona.png",
-  "assets/mon/skeletonh.png",
-  "assets/mon/skeletond.png",
-  "assets/mon/mushroomi.png",
-  "assets/mon/mushrooma.png",
-  "assets/mon/mushroomh.png",
-  "assets/mon/mushroomd.png",
-  "assets/mon/eyei.png",
-  "assets/mon/eyea.png",
-  "assets/mon/eyeh.png",
-  "assets/mon/eyed.png",
-  "assets/mon/slimei.png",
-  "assets/mon/slimea.png",
-  "assets/mon/slimeh.png",
-  "assets/mon/slimed.png",
-  "assets/mon/mimici.png",
-  "assets/mon/mimica.png",
-  "assets/mon/mimich.png",
-  "assets/mon/mimicd.png",
-  "assets/mon/rati.png",
-  "assets/mon/rata.png",
-  "assets/mon/rath.png",
-  "assets/mon/ratd.png",
-  "assets/mon/bati.png",
-  "assets/mon/bata.png",
-  "assets/mon/bath.png",
-  "assets/mon/batd.png",
-  "assets/mon/hobgoblini.png",
-  "assets/mon/hobgoblina.png",
-  "assets/mon/hobgoblinh.png",
-  "assets/mon/hobgoblind.png",
   "js/episode.js",
   "css/pixel.css",
   "assets/bg/site-day.svg",
@@ -110,11 +74,15 @@ const CORE = [
   "assets/sprites/wh.png",
 ];
 
+const NEWMON = "slimeg goblin ghostp evileye knight maw darkarm dragon nightborne bringer frost cthulhu demonslime wizard m001 m002 m003 m004 m005 m006 m007 m008 m009 m010 m011 m012 m013 m014 m015 m016 m017 m018 m019 m020 m021 m022 m023 m024 m025 m026 m027 m028 m029 m030 m031".split(" ").map((id) => "assets/mon/" + id + ".png");
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(CORE))
+      .then((cache) =>
+        cache.addAll(CORE).then(() => Promise.all(NEWMON.map((u) => cache.add(u).catch(() => {})))),
+      )
       .then(() => self.skipWaiting()),
   );
 });
