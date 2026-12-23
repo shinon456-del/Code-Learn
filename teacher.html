@@ -1,89 +1,189 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="CodeLearn: a hands-on web development mini-curriculum for BTLED-ICT learners.">
-<meta name="theme-color" content="#0a64d8"><title>For teachers | CodeLearn</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/fx.css"><script src="js/fx.js"></script></head>
-<body><div class="blobs" aria-hidden="true"><i></i><i></i></div>
-<header class="bar"><a class="brand" href="index.html"><span class="mark">&lt;/&gt;</span>CodeLearn</a>
-<nav aria-label="Main"><a href="index.html">Home</a><a href="pretest.html">Pre-test</a><a href="lessons.html">Lessons</a><a href="lab.html">Code Quest</a><a href="assessment.html">Assessment</a><a href="teacher.html" aria-current="page">For teachers</a></nav>
-<div class="meter" title="Your progress"><span id="pText">0%</span><i><b id="pBar"></b></i></div></header>
-<main><div class="pagehead"><h1>For teachers</h1><p>Everything the performance task asks for, kept next to the product so you can present from it.</p></div><section id="teacher" class="sec tint">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>For teachers | CodeLearn</title>
+    <meta name="description" content="Teacher page for CodeLearn: the learning problem, outcome alignment, class results and feedback tools.">
+    <meta name="theme-color" content="#1b2142">
+    <meta property="og:title" content="For teachers | CodeLearn">
+    <meta property="og:description" content="Teacher page for CodeLearn: the learning problem, outcome alignment, class results and feedback tools.">
+    <meta property="og:image" content="https://codelearn-kappa.vercel.app/preview.png">
+    <meta property="og:url" content="https://codelearn-kappa.vercel.app/teacher.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/core.js"></script>
+  </head>
+  <body data-page="teacher">
+    <script src="js/layout.js"></script>
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>For teachers</h1>
+        <p>Everything the performance task asks for, kept next to the product so you can present from it.</p>
+      </div>
+      <div class="teacher">
+        <details class="window" open>
+          <summary>Learning problem #2</summary>
+          <div class="details__body">
+            <p>Students lack hands-on opportunities in an ICT lesson. <b>Subject:</b> ICT/TVE. <b>Level:</b> Junior or Senior High. <b>Topic:</b> Basic HTML and web development.</p>
+            <p><b>Why it matters:</b> web development is a skill you learn by doing. If learners only read or listen, they cannot apply it, and errors go unnoticed until the test.</p>
+          </div>
+        </details>
 
-  <details open><summary>Learning problem · #2</summary>
-    <p><b>Chosen problem:</b> #2 – Students lack hands-on opportunities in an ICT lesson.</p>
-    <p><b>ICT context:</b> Basic HTML and web development.</p>
-    <p><b>Problem statement:</b> ICT learners have limited opportunities to practice writing and applying basic HTML during traditional instruction, making it difficult for them to turn what they learn into a working webpage.</p>
-    <p><b>How CodeLearn responds:</b> Learners use short lessons, a live HTML editor, code missions, automatic checks, assessment, and feedback to get repeated hands-on practice.</p>
-    <p><b>Target learners:</b> First-year BTLED-ICT students with little or no prior web development experience.</p>
-    <p><b>Evidence:</b> <em>Replace with your class data</em> (pre-test scores, teacher observation, interview notes). The pre-test and post-test in this site give you that evidence.</p>
-    <p><b>Desired improvement:</b> Learners should become more able to actively apply basic HTML by completing the interactive missions and demonstrating improved assessment performance. Use the actual class results to report the final percentage.</p>
-  </details>
+        <details class="window" open>
+          <summary>Outcomes, lessons, assessment and technology (alignment)</summary>
+          <div class="details__body">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Intended learning outcome</th><th>Learning experience</th><th>Technology used</th><th>Assessment evidence</th></tr></thead>
+                <tbody>
+                  <tr><td><b>ILO1.</b> Identify basic HTML elements and their uses.</td><td>Lesson Parts 1 to 6 with quick checks</td><td>Interactive lesson tabs</td><td>Assessment Q1 to Q4</td></tr>
+                  <tr><td><b>ILO2.</b> Write a simple functional webpage.</td><td>Code Quest HTML tower, core missions on floors 5, 10 and 15 (problem-based, hands-on)</td><td>Live editor with instant preview and auto-checker</td><td>The checker confirms each mission (performance task)</td></tr>
+                  <tr><td><b>ILO3.</b> Plan the content and structure of a webpage.</td><td>Think-pair-share prompt in Lesson Part 2</td><td>Guided discussion on screen</td><td>Assessment Q11 and Q12 (what comes first; why plan the structure first). Pre-test Q11 and Q12 mirror these.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted">Delivery mode: blended, teacher-guided demo then independent practice. Strategies: direct instruction with a demo, problem-based learning (missions), collaborative planning (think-pair-share). Support: a try-it practice editor in every lesson, instant feedback from the checker, and hints in each mission.</p>
+          </div>
+        </details>
 
-  <details open><summary>Alignment: outcome, activity, technology, assessment</summary>
-    <div class="scroll"><table>
-      <tr><th>Intended learning outcome</th><th>Activity</th><th>Technology</th><th>Assessment</th></tr>
-      <tr><td><b>ILO1</b> Identify the basic HTML elements (headings, paragraphs, links, images, and buttons) and tell what each one is for.</td><td>Lessons 1–4 with quick checks</td><td>Interactive lesson interface</td><td>Quiz Q1–Q3</td></tr>
-      <tr><td><b>ILO2</b> Write a simple webpage with the correct structure (html, head, and body) that has a heading, a link, an image with alt text, and a button.</td><td>Code lab, missions 1 to 3 (problem-based, hands-on)</td><td>Live editor with instant preview and auto-checker</td><td>The checker confirms each mission (performance task)</td></tr>
-      <tr><td><b>ILO3</b> Explain why the structure of a page should be planned before adding styles or other features.</td><td>Think-pair-share prompt in Lesson 2: learners discuss what goes wrong when a page is styled before it is planned</td><td>Lesson text with a built-in discussion prompt; quiz feedback explains each answer</td><td>Quiz Q4–Q5 (Q4: what comes first; Q5: why plan the structure first). Pre-test Q4–Q5 mirror these.</td></tr>
-    </table></div>
-    <p><b>Strategies:</b> experiential learning (build, run, fix), problem-based missions, a try-it practice editor in every lesson, immediate feedback, and think-pair-share (Lesson 2 prompt, also run live during micro-teaching).</p>
-  </details>
+        <details class="window" open>
+          <summary>How the product provides hands-on opportunities</summary>
+          <div class="details__body">
+            <ul>
+              <li>Learners write real HTML, CSS and JavaScript in the browser and see the result at once.</li>
+              <li>Each part shows a teaching board, a live example, and an editor to try it.</li>
+              <li>Code Quest has three 50-floor towers that check the actual code and give feedback after every attempt.</li>
+              <li>It opens in any browser, so no software installation or account is needed.</li>
+              <li>If the internet is weak, the teacher can copy the CodeLearn folder to the computers or a flash drive, since the site works offline.</li>
+            </ul>
+          </div>
+        </details>
 
-  <details open><summary>How the product provides hands-on opportunities</summary>
-    <div class="scroll"><table><tr><th>Hands-on feature</th><th>What the learner does</th><th>Why it supports Problem #2</th></tr>
-    <tr><td>Live practice editor</td><td>Changes HTML and sees the preview immediately.</td><td>Gives learners a place to practice HTML instead of only reading examples.</td></tr>
-    <tr><td>Code missions</td><td>Builds specific HTML features and checks the result.</td><td>Requires learners to write and apply HTML themselves.</td></tr>
-    <tr><td>Instant feedback</td><td>Reads the checker message and fixes the code.</td><td>Lets learners practice, see mistakes, and improve their code.</td></tr>
-    <tr><td>Assessment + class data</td><td>Completes the post-test and records results.</td><td>Provides evidence of whether learners improved through hands-on practice.</td></tr></table></div>
-  </details>
+        <details class="window" open>
+          <summary>Pre-test and post-test results on this device</summary>
+          <div class="details__body">
+            <div id="compareT"></div>
+            <p class="muted">Ask a few volunteer learners to do the pre-test, the lessons and missions, then the assessment on one device.</p>
+          </div>
+        </details>
 
-  <details open><summary>Pre-test and post-test results</summary>
-    <p>Learners take the pre-test before the lessons and the assessment after. The comparison below uses this device’s data. Export each device’s data to combine a class.</p>
-    <div id="compareT" class="result show"></div>
-  </details>
+        <details class="window">
+          <summary>TPACK</summary>
+          <div class="details__body">
+            <div class="table-wrap">
+              <table>
+                <tbody>
+                  <tr><th>CK (content)</th><td>Basic HTML: tags, structure, headings, paragraphs, lists, buttons.</td></tr>
+                  <tr><th>PK (pedagogy)</th><td>Demonstration, guided and problem-based practice, immediate formative feedback, collaboration.</td></tr>
+                  <tr><th>TK (technology)</th><td>Browser editor, live preview, automatic checker, saved progress.</td></tr>
+                  <tr><th>TPACK (together)</th><td>Live preview makes the link between tags and page output visible, so learners learn HTML by testing ideas and fixing errors, which a lecture or printed handout cannot give.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
 
-  <details><summary>TPACK analysis</summary>
-    <p><b>Content (CK):</b> HTML document structure, headings, paragraphs, links, images, buttons.</p>
-    <p><b>Pedagogy (PK):</b> learning by doing with immediate feedback; short missions that build in difficulty.</p>
-    <p><b>Technology (TK):</b> a browser-based editor with live preview and an automatic checker. It fits because HTML is a visual skill, and learners need to see the result of each change right away.</p>
-  </details>
+        <details class="window">
+          <summary>Curriculum change and force field analysis</summary>
+          <div class="details__body">
+            <p><b>Change type:</b> modification. Move part of the lecture and copy-from-the-board time into hands-on web coding in the same ICT curriculum, with the same outcomes.</p>
+            <p><b>Model:</b> Lewin. Unfreeze (show the gap between reading and doing), change (run the missions), refreeze (make coding practice a regular lesson part).</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Driving forces</th><th>Restraining forces</th><th>How to respond</th></tr></thead>
+                <tbody>
+                  <tr><td>Higher engagement and visible results</td><td>Limited computers or weak internet</td><td>Pair learners, run the site offline from a flash drive</td></tr>
+                  <tr><td>Skill matches ICT/TVE goals</td><td>Some learners are not used to typing code</td><td>Scaffolded missions with hints, short steps</td></tr>
+                  <tr><td>Instant feedback saves teacher time</td><td>Teacher unfamiliar with the tool</td><td>One rehearsal and the 10-15 minute script</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
 
-  <details><summary>Curriculum change and force field analysis</summary>
-    <p><b>Classification: Alteration.</b> The same HTML topic and outcomes are kept. The change is a minor one in how the topic is practiced: hands-on, auto-checked missions replace worksheet-only practice. <em>Revise this after your demo if your evidence says otherwise.</em></p>
-    <div class="scroll"><table>
-      <tr><th>Driving forces</th><th>Restraining forces</th></tr>
-      <tr><td>Learners like hands-on tasks<br>It opens in any browser, no installation<br>Feedback is instant, so the teacher has less checking to do<br>Progress is saved so learners can continue later<br>It supports the BTLED-ICT course outcomes</td><td>Some learners have no device<br>Internet may be slow or not available<br>Learners have different ICT skills<br>Class time is short<br>Teachers may need training<br>Progress is saved on each device, not in one place</td></tr>
-    </table></div>
-    <p><b>Strategies to reduce the restraining forces:</b> If there are not enough devices, learners work in pairs, one typing and one reading, and switch after each mission. If the internet is poor, copy the CodeLearn folder to the computers or a flash drive, since the site works offline. For different skill levels, the missions go from easy to harder and the checker gives hints, so stronger learners can help their partners. For short class time, each mission takes about five minutes and can be done in a later session.</p>
-  </details>
+        <details class="window">
+          <summary>Micro-teaching feedback (collect from your class)</summary>
+          <div class="details__body">
+            <form id="fbForm">
+              <div class="form-grid">
+                <label class="field">Your first name<input name="who" type="text" maxlength="30" autocomplete="given-name" required></label>
+                <label class="field">The instructions were clear<select name="clear"><option value="5">5, strongly agree</option><option value="4">4</option><option value="3" selected>3</option><option value="2">2</option><option value="1">1, strongly disagree</option></select></label>
+                <label class="field">The technology helped me understand<select name="tech"><option value="5">5</option><option value="4">4</option><option value="3" selected>3</option><option value="2">2</option><option value="1">1</option></select></label>
+                <label class="field">I could complete the hands-on task<select name="done"><option value="5">5</option><option value="4">4</option><option value="3" selected>3</option><option value="2">2</option><option value="1">1</option></select></label>
+                <label class="field wide">One thing to improve<textarea class="plain" name="note"></textarea></label>
+              </div>
+              <button type="submit" class="btn btn--primary">Save feedback</button>
+            </form>
+            <p class="muted">Feedback is saved on this device and sent to the connected Google Sheet when there is one.</p>
+            <div id="fbSummary"></div>
+          </div>
+        </details>
 
-  <details open><summary>Micro-teaching feedback form</summary>
-    <p>Have your classmates fill this in after the demo. Feedback is saved on this device and sent to the connected Google Sheet when configured. Use first names only.</p>
-    <form id="fbForm" class="fbform">
-      <label>Your first name <input name="name" type="text" autocomplete="given-name" required maxlength="40" placeholder="First name"></label>
-      <label>The activity was clear <select name="clear"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-      <label>The technology helped me learn <select name="tech"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-      <label>I could complete the task <select name="done"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-      <label class="wide">What should be improved?<textarea name="note" rows="2"></textarea></label>
-      <button class="btn primary" type="submit">Save feedback</button>
-    </form>
-    <div id="fbSummary" class="result show"></div>
-  </details>
+        <details class="window">
+          <summary>Improvement plan (feedback, decision, change made)</summary>
+          <div class="details__body">
+            <p class="muted">Edit the rows to match what happened in your demo. Click a cell to type. It saves automatically.</p>
+            <div class="table-wrap">
+              <table id="plan">
+                <thead><tr><th>Feedback or test result</th><th>Decision</th><th>Change made</th></tr></thead>
+                <tbody>
+                  <tr><td contenteditable="true">Learners mixed up closing tags.</td><td contenteditable="true">Add a clearer example before mission 1.</td><td contenteditable="true">Added sample code and a hint in the checker.</td></tr>
+                  <tr><td contenteditable="true">Some did not know where to start.</td><td contenteditable="true">Number the lessons and add a flow bar.</td><td contenteditable="true">Added the home page route.</td></tr>
+                  <tr><td contenteditable="true">Click to edit</td><td contenteditable="true">Click to edit</td><td contenteditable="true">Click to edit</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn--small" id="addRow">Add a row</button>
+          </div>
+        </details>
 
-  <details open><summary>Curriculum improvement plan</summary>
-    <p>Edit the rows to match what happened in your demo. Changes are saved automatically.</p>
-    <div class="scroll"><table id="plan">
-      <tr><th>Identified issue</th><th>Evidence</th><th>Proposed improvement</th><th>Expected effect</th></tr>
-      <tr><td contenteditable>Learners did not know where to start in the code lab</td><td contenteditable>Observation during demo</td><td contenteditable>Add a start-here mission and clearer instructions</td><td contenteditable>More learners finish the first mission</td></tr>
-      <tr><td contenteditable>Some learners guessed on the quiz</td><td contenteditable>Quiz scores vs. mission results</td><td contenteditable>Add an explanation for each wrong answer</td><td contenteditable>Better retake scores</td></tr>
-      <tr><td contenteditable>Click to edit</td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
-    </table></div>
-    <h3>Class evidence</h3>
-    <p>Use the pre-test, mission completion, post-test, and feedback results as evidence when explaining whether the interactive approach improved learning.</p>
-    <h3>Class log on this device</h3>
-    <p>Every learner's pre-test and post-test is saved here, even after you reset for the next learner.</p>
-    <div id="logBox">No learners recorded on this device yet.</div>
-    <div class="row"><button class="btn primary" id="newLearner">Reset for next learner</button><a class="btn" id="openSheet" target="_blank" rel="noopener" hidden>Open class Google Sheet</a><button class="btn" id="testSheet">Test Google Sheets connection</button><button class="btn" id="sendLog">Send class log to Google Sheet</button><button class="btn" id="exportCsv">Download class log (CSV)</button><button class="btn" id="exportData">Download class data (JSON)</button><button class="btn" id="resetAll">Erase everything</button></div>
-    <p class="why" id="sheetStatus" role="status"></p>
-  </details>
-</section></main><footer><b>CodeLearn</b> · Curriculum Development and Evaluation · BTLED-ICT</footer>
-<script src="js/script.js"></script></body></html>
+        <details class="window">
+          <summary>Class evidence</summary>
+          <div class="details__body">
+            <ul>
+              <li>Assessment record: a screenshot of the pre and post results above, or the Google Sheet.</li>
+              <li>Feedback summary: the numbers from the feedback form.</li>
+              <li>Student output: screenshots of completed missions.</li>
+              <li>Teacher reflection: what worked, what did not, and what you changed.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="window" open>
+          <summary>Class records on this device</summary>
+          <div class="details__body">
+            <form class="stack gate" id="gate">
+              <label class="field">Teacher passcode<input id="gateCode" type="password" autocomplete="current-password"></label>
+              <button type="submit" class="btn btn--primary">Open class records</button>
+              <p class="feedback is-no" id="gateMsg" role="status"></p>
+            </form>
+            <div id="records" hidden>
+              <p class="muted">Pre-test and post-test scores stay here when a learner presses "Done. Next learner".</p>
+              <div id="logBox"></div>
+              <div class="actions">
+                <button type="button" class="btn" id="exportCsv">Download results (CSV)</button>
+                <button type="button" class="btn" id="exportData">Download all data (JSON)</button>
+                <button type="button" class="btn" id="sendLog">Send class log to Google Sheet</button>
+                <button type="button" class="btn" id="testSheet">Test Google Sheet connection</button>
+                <a class="btn" id="openSheet" target="_blank" rel="noopener" hidden>Open class sheet</a>
+              </div>
+              <p class="feedback" id="sheetStatus" role="status"></p>
+              <p class="muted">Each learner's result is sent automatically when they finish a test. "Send class log" sends everything again; it is safe to press more than once because rows are matched by student code.</p>
+              <div class="actions">
+                <button type="button" class="btn btn--small" id="newLearner">Reset for next learner</button>
+                <button type="button" class="btn btn--small" id="resetAll">Erase everything on this device</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </main>
+    <script src="js/data/parts.js"></script>
+    <script src="js/data/tests.js"></script>
+    <script src="js/tests.js"></script>
+    <script src="js/teacher.js"></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Certificate | CodeLearn</title>
+    <meta name="description" content="Your CodeLearn certificate of completion.">
+    <meta name="theme-color" content="#1b2142">
+    <meta property="og:title" content="Certificate | CodeLearn">
+    <meta property="og:description" content="Your CodeLearn certificate of completion.">
+    <meta property="og:image" content="https://codelearn-kappa.vercel.app/preview.png">
+    <meta property="og:url" content="https://codelearn-kappa.vercel.app/certificate.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/core.js"></script>
+  </head>
+  <body data-page="certificate">
+    <script src="js/layout.js"></script>
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Certificate</h1>
+        <p id="certNote" role="status"></p>
+      </div>
+      <p>
+        <label for="certName">Your full name</label>
+        <input id="certName" type="text" maxlength="50" autocomplete="name">
+        <button type="button" class="btn btn--primary" id="certSave" disabled>Download certificate</button>
+      </p>
+      <p class="muted">Your name is only used to draw the certificate. It is not saved or sent.</p>
+      <canvas id="cert" width="1600" height="1131" style="width:100%;height:auto" role="img" aria-label="Certificate of completion preview"></canvas>
+    </main>
+    <script src="js/data/parts.js"></script>
+    <script src="js/certificate.js"></script>
+  </body>
+</html>

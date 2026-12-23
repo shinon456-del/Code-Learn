@@ -1,24 +1,32 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="CodeLearn: a hands-on web development mini-curriculum for BTLED-ICT learners.">
-<meta name="theme-color" content="#0a64d8"><title>Pre-test | CodeLearn</title>
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="CodeLearn">
-    <meta property="og:url" content="https://codelearn-kappa.vercel.app/pretest.html">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pre-test | CodeLearn</title>
+    <meta name="description" content="A 12-question pre-test that shows what you already know about HTML, CSS and JavaScript before the lessons.">
+    <meta name="theme-color" content="#1b2142">
     <meta property="og:title" content="Pre-test | CodeLearn">
-    <meta property="og:description" content="Learn HTML, CSS and JavaScript by writing real code, with lessons and a Code Quest game.">
+    <meta property="og:description" content="A 12-question pre-test that shows what you already know about HTML, CSS and JavaScript before the lessons.">
     <meta property="og:image" content="https://codelearn-kappa.vercel.app/preview.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://codelearn-kappa.vercel.app/pretest.html">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="apple-touch-icon" href="assets/icon-192.png"><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/learner-tools.css"><link rel="stylesheet" href="css/fx.css"><link rel="stylesheet" href="css/pixel.css"><script src="js/fx.js"></script><script src="js/sync.js"></script></head>
-<body>
-<header class="bar"><a class="brand" href="index.html"><img src="assets/logo.svg" width="30" height="30" alt="" style="margin-right:.5rem;vertical-align:middle">CodeLearn</a>
-<nav aria-label="Main"><a href="index.html">Home</a><a href="pretest.html" aria-current="page">Pre-test</a><a href="lessons.html">Lessons</a><a href="lab.html">Code Quest</a><a href="assessment.html">Assessment</a></nav>
-<div class="meter" title="Your progress"><span id="pText">0%</span><i><b id="pBar"></b></i></div></header>
-<main><div class="pagehead"><h1>Pre-test</h1><p>Take this before the lessons. It is not graded. It shows what you already know, so we can see how much you learn. Please do not guess if you do not know.</p></div><section id="check" class="sec">
-  <form id="preForm" class="card" novalidate></form>
-  <div id="preResult" class="result" role="status" tabindex="-1"></div>
-</section></main><footer><span class="foot-hero" aria-hidden="true"></span><b>CodeLearn</b> · Curriculum Development and Evaluation · BTLED-ICT</footer>
-<script src="js/parts.js"></script><script src="js/script.js"></script><script src="js/learner-tools.js"></script></body></html>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/core.js"></script>
+  </head>
+  <body data-page="pretest">
+    <script src="js/layout.js"></script>
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Pre-test</h1>
+        <p>Take this before the lessons. It is not graded. It shows what you already know, so we can measure how much you learn. If you are not sure, choose the answer that looks best.</p>
+      </div>
+      <form id="preForm" class="window test" novalidate><div class="window__body" id="preBody"></div></form>
+    </main>
+    <script src="js/data/parts.js"></script>
+    <script src="js/data/tests.js"></script>
+    <script src="js/tests.js"></script>
+  </body>
+</html>

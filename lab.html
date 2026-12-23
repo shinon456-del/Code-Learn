@@ -1,167 +1,116 @@
 <!doctype html>
-<html lang="en" data-lite>
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta
-      name="description"
-      content="Code Quest: three 50-floor towers (HTML, CSS and JavaScript). Write real code to defeat a unique monster on every floor." />
-    <meta name="theme-color" content="#0a64d8" />
-    <title>Code Quest Towers | CodeLearn</title>
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="CodeLearn">
-    <meta property="og:url" content="https://codelearn-kappa.vercel.app/lab.html">
-    <meta property="og:title" content="Code Quest Towers | CodeLearn">
-    <meta property="og:description" content="Learn HTML, CSS and JavaScript by writing real code, with lessons and a Code Quest game.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Code Quest | CodeLearn</title>
+    <meta name="description" content="Code Quest: three 50-floor towers (HTML, CSS and JavaScript). Write real code to defeat the monster on every floor.">
+    <meta name="theme-color" content="#1b2142">
+    <meta property="og:title" content="Code Quest | CodeLearn">
+    <meta property="og:description" content="Code Quest: three 50-floor towers (HTML, CSS and JavaScript). Write real code to defeat the monster on every floor.">
     <meta property="og:image" content="https://codelearn-kappa.vercel.app/preview.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://codelearn-kappa.vercel.app/lab.html">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
-    <link rel="icon" href="assets/logo.svg" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/learner-tools.css" />
-    <link rel="stylesheet" href="css/fx.css" />
-    <link rel="stylesheet" href="css/quest.css" />
-    <link rel="stylesheet" href="css/pixel.css" />
-    <script src="js/fx.js"></script>
-    <script src="js/sync.js"></script>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/quest.css">
+    <script src="js/core.js"></script>
   </head>
+  <body data-page="lab">
+    <script src="js/layout.js"></script>
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Code Quest</h1>
+        <p>Three towers, 50 floors each. Pick HTML, CSS or JavaScript, write the code, defeat the monster and climb.</p>
+      </div>
 
-  <body>
-    <header class="bar">
-      <a class="brand" href="index.html"
-        ><img
-          src="assets/logo.svg"
-          width="30"
-          height="30"
-          alt=""
-          style="margin-right: 0.5rem; vertical-align: middle" />CodeLearn</a
-      >
-      <nav aria-label="Main">
-        <a href="index.html">Home</a><a href="pretest.html">Pre-test</a
-        ><a href="lessons.html">Lessons</a
-        ><a href="lab.html" aria-current="page">Code Quest</a
-        ><a href="assessment.html">Assessment</a>
-      </nav>
-      <div class="meter" title="Your progress">
-        <span id="pText">0%</span><i><b id="pBar"></b></i>
-      </div>
-    </header>
-    <main>
-      <div class="pagehead">
-        <h1>Code Quest Towers</h1>
-        <p>
-          Three towers, 50 floors each. Pick HTML, CSS or JavaScript, write the
-          code, defeat the monster, climb.
-        </p>
-      </div>
-      <details style="max-width:1000px;margin:1rem auto;width:calc(100% - 1.5rem)">
+      <details class="window how">
         <summary>How to play</summary>
-        <ol>
-          <li>Pick a tower, then pick your hero.</li>
-          <li>Read the quest under the monster.</li>
-          <li>Type your code in the “Your code” box.</li>
-          <li>Press <b>Attack!</b> If it misses, read the message and try again.</li>
-          <li>Stuck? Press <b>Need a hint?</b></li>
-          <li>Win, then press <b>Climb to next floor</b>.</li>
-        </ol>
-      </details>
-      <section class="sec" id="pick">
-        <div class="tw-cards" id="cards"></div>
-      </section>
-      <section class="sec" id="game" hidden>
-        <div class="tw">
-          <div class="tw-top">
-            <div>
-              <h2 id="rank">Novice</h2>
-              <p id="stat"></p>
-            </div>
-            <div class="tw-xp">
-              <span id="xpt">0 XP</span><i><b id="xpb"></b></i>
-            </div>
-          </div>
-          <div class="tw-room" id="room">
-            <svg
-              class="bgs"
-              id="bgs"
-              viewBox="0 0 96 33"
-              preserveAspectRatio="xMidYMax slice"
-              shape-rendering="crispEdges"
-              aria-hidden="true"></svg>
-            <div class="bgi" id="bgi" aria-hidden="true"></div>
-            <div class="tw-ban" id="ban">BOSS FLOOR</div>
-            <div class="tw-sign">
-              <b id="fl">FLOOR 1</b><span class="tw-pill" id="pill">Easy</span>
-            </div>
-            <div class="tw-hearts" id="hearts"></div>
-            <div class="qb">
-              <span id="mn">Monster</span
-              ><span class="tw-hp"><i id="hp"></i></span>
-            </div>
-            <div class="who qhero" aria-label="Your hero">
-              <span id="hsp"></span>
-            </div>
-            <div class="who foe"><span id="mon"></span></div>
-            <div class="tw-say" id="say"></div>
-            <div class="tw-dmg" id="dmg">-100</div>
-          </div>
-          <div class="tw-task" id="task" aria-live="polite"></div>
-          <div class="tw-hb" id="hb" hidden aria-live="polite"></div>
-          <div class="tw-sub" aria-label="Code Quest controls">
-            <button class="btn primary" id="atk" title="Ctrl+Enter">
-              Attack! (Ctrl+Enter)</button
-            ><button class="btn" id="run" hidden>Run code</button
-            ><button class="btn" id="hint">Need a hint?</button
-            ><button class="btn" id="mute">Sound: on</button
-            ><button class="btn" id="rst">Reset code</button
-            ><button class="btn" id="chg">Change tower or hero</button
-            ><button class="btn primary" id="up" hidden>
-              Climb to next floor
-            </button>
-          </div>
-          <div class="tw-lab">
-            <div class="tw-editor-pane">
-              <label class="tw-pane-label" for="ed">Your code</label
-              ><textarea
-                id="ed"
-                spellcheck="false"
-                aria-label="Code editor"></textarea>
-            </div>
-            <div class="tw-preview-pane">
-              <span class="tw-pane-label">Live preview</span
-              ><iframe id="fr" title="Live preview" sandbox=""></iframe
-              ><iframe
-                id="frj"
-                title="Live preview"
-                sandbox="allow-scripts"
-                hidden></iframe>
-            </div>
-          </div>
-          <pre class="tw-con" id="con" hidden>Console output appears here.</pre>
-          <p class="fb" id="fb" role="status"></p>
-          <h3 style="margin: 0.4rem 0 0">Badges</h3>
-          <div class="tw-bd" id="bd"></div>
-          <h3 style="margin: 0.4rem 0 0" id="mapT">Tower map</h3>
-          <div class="tw-map" id="map"></div>
+        <div class="details__body">
+          <ol>
+            <li>Pick a tower, then pick your hero.</li>
+            <li>Read the quest under the monster.</li>
+            <li>Write your code in the editor. Tab indents; press Esc and then Tab to leave the box.</li>
+            <li>Press <b>Attack</b> or Ctrl+Enter. If it misses, read the message and try again.</li>
+            <li>Stuck? Press the hint button. It gives a nudge, then what is missing, then a worked answer.</li>
+            <li>Win, then climb to the next floor. Three misses send you back to Floor 1; cleared floors are kept.</li>
+          </ol>
         </div>
+      </details>
+
+      <section id="pick" aria-label="Choose a tower and hero"><div class="pick" id="cards"></div><button type="button" class="btn story-again" id="storyAgain">Watch story again</button></section>
+
+      <section id="game" class="game" hidden aria-label="Code Quest">
+        <div class="game__top">
+          <div><h2 id="rank">Novice Web Hero</h2><p id="stat"></p></div>
+          <div class="xp"><span id="xpText">0 XP</span><i><b id="xpBar"></b></i></div>
+        </div>
+
+        <div class="arena" id="arena">
+          <div class="arena__scene" id="scene" aria-hidden="true"></div>
+          <div class="arena__banner" id="banner" aria-hidden="true">BOSS FLOOR</div>
+          <div class="arena__sign"><b id="floorLabel">Floor 1</b><span class="zone" id="zone">Easy</span></div>
+          <div class="arena__hearts" id="hearts" role="img" aria-label="3 of 3 hearts left"></div>
+          <div class="arena__name"><span id="monsterName">Monster</span><span class="arena__hp"><i id="monsterHp"></i></span></div>
+          <div class="who who--hero" aria-label="Your hero"><span id="heroSprite"></span></div>
+          <div class="who who--foe"><span id="monsterSprite"></span></div>
+          <div class="arena__taunt" id="taunt"></div>
+          <div class="arena__speech" id="speech" role="status" hidden></div>
+          <div class="arena__damage" id="damage" aria-hidden="true">-100</div>
+        </div>
+
+        <div class="outcome">
+          <p class="feedback" id="feedback" role="status"></p>
+          <button type="button" class="btn btn--attack" id="climb" hidden>Climb to next floor</button>
+        </div>
+        <div class="quest" id="quest" aria-live="polite"></div>
+
+        <div class="workbench">
+          <div class="pane">
+            <label class="pane__label" for="code">Your code</label>
+            <textarea id="code"></textarea>
+          </div>
+          <div class="pane">
+            <span class="pane__label">Live preview</span>
+            <div class="preview">
+              <iframe id="preview" title="Live preview" sandbox></iframe>
+              <iframe id="sandbox" title="Live preview" sandbox="allow-scripts" hidden></iframe>
+            </div>
+          </div>
+        </div>
+        <pre class="console" id="console" hidden>Console output appears here.</pre>
+
+        <div class="hints" id="hints" aria-live="polite" hidden></div>
+
+        <div class="controls" aria-label="Code Quest controls">
+          <button type="button" class="btn btn--attack" id="attack" title="Ctrl+Enter">Attack!</button>
+          <button type="button" class="btn" id="run" hidden>Run code</button>
+          <button type="button" class="btn" id="hint">Need a hint?</button>
+          <span class="controls__gap"></span>
+          <button type="button" class="btn btn--quiet" id="reset">Reset code</button>
+          <button type="button" class="btn btn--quiet" id="mute">Sound: on</button>
+          <button type="button" class="btn btn--quiet" id="music">Music: on</button>
+          <button type="button" class="btn btn--quiet" id="changeTower">Change tower or hero</button>
+        </div>
+
+        <h3>Badges</h3>
+        <ul class="badges" id="badges"></ul>
+        <h3 id="mapTitle">Tower map</h3>
+        <div class="map" id="map"></div>
       </section>
+
+      <p class="credits">Pixel art: Heroes by LuizMelo (CC0), Magic VFX Pack 1 (Thundersnow Pixel) and PVFX Foundry (CC0). Backgrounds: Nature Landscapes (CraftPix.net) and Free Pixel Art Forest (Eder Muniz).</p>
     </main>
-    <footer>
-      <span class="foot-hero" aria-hidden="true"></span><b>CodeLearn</b> ·
-      Curriculum Development and Evaluation · BTLED-ICT<br /><small
-        >Pixel art: Tiny RPG Soldier &amp; Orc pack, Magic VFX Pack 1
-        (Thundersnow Pixel), PVFX Foundry (CC0)</small
-      >
-    </footer>
-    <script src="js/towers.js"></script>
-    <script src="js/hints.js"></script>
+    <script src="js/data/parts.js"></script>
+    <script src="js/data/towers.js"></script>
+    <script src="js/data/hints.js"></script>
+    <script src="js/data/monsters.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/quest-audio.js"></script>
+    <script src="js/tower-art.js"></script>
+    <script src="js/story.js"></script>
+    <script src="js/quest-stage.js"></script>
     <script src="js/quest.js"></script>
-    <script src="js/parts.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/learner-tools.js"></script>
   </body>
 </html>

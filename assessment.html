@@ -1,74 +1,52 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta
-      name="description"
-      content="CodeLearn: a hands-on web development mini-curriculum for BTLED-ICT learners." />
-    <meta name="theme-color" content="#0a64d8" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Assessment | CodeLearn</title>
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="CodeLearn">
-    <meta property="og:url" content="https://codelearn-kappa.vercel.app/assessment.html">
+    <meta name="description" content="A 12-question assessment and a practical webpage task. See how much you improved since the pre-test.">
+    <meta name="theme-color" content="#1b2142">
     <meta property="og:title" content="Assessment | CodeLearn">
-    <meta property="og:description" content="Learn HTML, CSS and JavaScript by writing real code, with lessons and a Code Quest game.">
+    <meta property="og:description" content="A 12-question assessment and a practical webpage task. See how much you improved since the pre-test.">
     <meta property="og:image" content="https://codelearn-kappa.vercel.app/preview.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://codelearn-kappa.vercel.app/assessment.html">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
-    <link rel="icon" href="assets/logo.svg" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/learner-tools.css" />
-    <link rel="stylesheet" href="css/fx.css" />
-    <link rel="stylesheet" href="css/pixel.css" />
-    <script src="js/fx.js"></script>
-    <script src="js/sync.js"></script>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/core.js"></script>
   </head>
-
-  <body>
-    <header class="bar">
-      <a class="brand" href="index.html"
-        ><img
-          src="assets/logo.svg"
-          width="30"
-          height="30"
-          alt=""
-          style="margin-right: 0.5rem; vertical-align: middle" />CodeLearn</a
-      >
-      <nav aria-label="Main">
-        <a href="index.html">Home</a><a href="pretest.html">Pre-test</a
-        ><a href="lessons.html">Lessons</a><a href="lab.html">Code Quest</a
-        ><a href="assessment.html" aria-current="page">Assessment</a>
-      </nav>
-      <div class="meter" title="Your progress">
-        <span id="pText">0%</span><i><b id="pBar"></b></i>
-      </div>
-    </header>
-    <main>
-      <div class="pagehead">
+  <body data-page="assessment">
+    <script src="js/layout.js"></script>
+    <main id="main" class="wrap">
+      <div class="page-head">
         <h1>Assessment</h1>
-        <p>
-          Answer all 12 questions. You will see which learning outcome each one
-          measures.
-        </p>
+        <p>Answer all 12 questions. Your results show how you did in HTML, CSS, JavaScript and planning a page. Then build one small webpage below.</p>
       </div>
-      <section id="check" class="sec">
-        <form id="quiz" class="card" novalidate></form>
-        <div id="result" class="result" role="status" tabindex="-1"></div>
-        <div id="compare" class="result" style="margin-top: 1rem"></div>
+      <form id="quiz" class="window test" novalidate><div class="window__body" id="quizBody"></div></form>
+      <div id="result" class="window result test" role="status" tabindex="-1" hidden></div>
+      <div id="compare" class="window result test" hidden></div>
+
+      <section class="window practical" id="practical" aria-labelledby="practicalTitle">
+        <div class="window__bar"><span>Practical task</span></div>
+        <div class="window__body">
+          <h2 id="practicalTitle">Build a profile page</h2>
+          <p>Make a small profile page in HTML with a page title, one main heading, a paragraph about yourself, a list of at least three interests or skills, and a link. This task is separate from the 12 questions. Your code is saved on this device.</p>
+          <div class="workbench">
+            <textarea id="practicalCode" aria-label="Practical webpage code"></textarea>
+            <div class="preview"><span>Result</span><iframe id="practicalResult" title="Your profile page" sandbox></iframe></div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="practicalCheck">Check my work</button>
+            <button type="button" class="btn" id="practicalReset">Load starter code</button>
+          </div>
+          <p class="feedback" id="practicalFeedback" role="status">Edit the starter code, then check your work.</p>
+        </div>
       </section>
     </main>
-    <footer>
-      <span class="foot-hero" aria-hidden="true"></span><b>CodeLearn</b> ·
-      Curriculum Development and Evaluation · BTLED-ICT
-    </footer>
-    <script src="js/parts.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/learner-tools.js"></script>
+    <script src="js/data/parts.js"></script>
+    <script src="js/data/tests.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/tests.js"></script>
   </body>
 </html>

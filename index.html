@@ -1,188 +1,70 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta
-      name="description"
-      content="CodeLearn: a hands-on web development mini-curriculum for BTLED-ICT learners." />
-    <meta name="theme-color" content="#0a64d8" />
-    <title>Learn web coding by writing it | CodeLearn</title>
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="CodeLearn">
-    <meta property="og:url" content="https://codelearn-kappa.vercel.app/">
-    <meta property="og:title" content="Learn web coding by writing it | CodeLearn">
-    <meta property="og:description" content="Learn HTML, CSS and JavaScript by writing real code, with lessons and a Code Quest game.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeLearn | Learn HTML, CSS and JavaScript by writing them</title>
+    <meta name="description" content="Learn HTML, CSS and JavaScript by writing real code: 15 short lessons and three 50-floor Code Quest towers that check your work.">
+    <meta name="theme-color" content="#1b2142">
+    <meta property="og:title" content="CodeLearn | Learn HTML, CSS and JavaScript by writing them">
+    <meta property="og:description" content="Learn HTML, CSS and JavaScript by writing real code: 15 short lessons and three 50-floor Code Quest towers that check your work.">
     <meta property="og:image" content="https://codelearn-kappa.vercel.app/preview.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://codelearn-kappa.vercel.app/">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icon-192.png">
-    <link rel="icon" href="assets/logo.svg" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/learner-tools.css" />
-    <link rel="stylesheet" href="css/fx.css" />
-    <link rel="stylesheet" href="css/pixel.css" />
-    <script src="js/fx.js"></script>
-    <script src="js/sync.js"></script>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/core.js"></script>
   </head>
-
-  <body>
-    <header class="bar">
-      <a class="brand" href="index.html"
-        ><img
-          src="assets/logo.svg"
-          width="30"
-          height="30"
-          alt=""
-          style="margin-right: 0.5rem; vertical-align: middle" />CodeLearn</a
-      >
-      <nav aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a
-        ><a href="pretest.html">Pre-test</a><a href="lessons.html">Lessons</a
-        ><a href="lab.html">Code Quest</a
-        ><a href="assessment.html">Assessment</a>
-      </nav>
-      <div class="meter" title="Your progress">
-        <span id="pText">0%</span><i><b id="pBar"></b></i>
-      </div>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="heroText">
-          <h1>
-            Learn web coding by <span class="hl">writing</span> it, not just reading
-            it.
-          </h1>
-          <p>
-            A short pre-test, 15 board-style lessons (Part 1 to the Final Part)
-            across HTML, CSS and JavaScript, three 50-floor Code Quest towers
-            (HTML, CSS, JavaScript) that check your real code, and a 12-item
-            assessment.
-          </p>
-          <div class="row">
-            <a class="btn primary" href="lessons.html">Start Part 1</a
-            ><a class="btn" href="lab.html">Jump to Code Quest</a>
+  <body data-page="index">
+    <script src="js/layout.js"></script>
+    <main id="main">
+      <section class="wrap hero">
+        <div>
+          <h1>Learn HTML, CSS and JavaScript by writing them.</h1>
+          <p class="lead">Fifteen short lessons, then three towers of 50 coding challenges. Every answer is checked against the code you actually wrote.</p>
+          <div class="actions">
+            <a class="btn btn--primary" id="heroNext" href="pretest.html">Take the pre-test</a>
+            <a class="btn" id="heroSecond" href="lab.html">Go to Code Quest</a>
           </div>
           <p class="resume" id="resume" hidden></p>
         </div>
-        <div class="demo" aria-hidden="true">
-          <div class="paneBar">
-            <span>index.html</span><span class="live">Live</span>
+        <div>
+          <div class="window demo">
+            <div class="window__bar"><span>index.html</span><span>Try it</span></div>
+            <textarea id="demoCode" aria-label="Example page code. Change it and the result updates.">&lt;h1&gt;Hello, learner!&lt;/h1&gt;
+&lt;p&gt;I wrote this myself.&lt;/p&gt;
+&lt;button&gt;Start&lt;/button&gt;</textarea>
+            <div class="preview"><span>Result</span><iframe id="demoResult" title="Result of the example code" sandbox></iframe></div>
           </div>
-          <pre id="typeCode"></pre>
-          <div class="mini" id="typePrev"></div>
+          <p class="demo__label">Change the words or add a tag. The result follows as you type.</p>
         </div>
       </section>
-      <section class="sec callout" aria-labelledby="problemTitle">
-        <div class="calloutGrid">
-          <div>
-            <span class="eyebrow">Chosen learning problem · #2</span>
-            <h2 id="problemTitle">
-              Students lack hands-on opportunities in an ICT lesson.
-            </h2>
-            <p>
-              CodeLearn gives learners a place to
-              <b>learn, write, run, check, and improve</b> basic HTML, CSS and JavaScript through
-              hands-on practice.
-            </p>
-          </div>
-          <div class="flow" aria-label="CodeLearn learning cycle">
-            <span>Learn</span><b>→</b><span>Try</span><b>→</b><span>Build</span
-            ><b>→</b><span>Check</span><b>→</b><span>Improve</span>
-          </div>
+
+      <section class="wrap section" aria-labelledby="routeTitle">
+        <h2 id="routeTitle">Your route</h2>
+        <div class="window">
+          <div class="window__bar"><span>Quest log</span><span id="routePercent"></span></div>
+          <ol class="route">
+            <li><a href="pretest.html"><span class="route__num">1</span><span class="route__text"><b>Pre-test</b><span>12 questions before the lessons, so your progress can be measured. Taken once.</span></span><span class="route__state" data-step="pretest">Not started</span></a></li>
+            <li><a href="lessons.html"><span class="route__num">2</span><span class="route__text"><b>Lessons</b><span>15 parts on a teaching board, with worked examples, practice and a quick check.</span></span><span class="route__state" data-step="lessons">Not started</span></a></li>
+            <li><a href="lab.html"><span class="route__num">3</span><span class="route__text"><b>Code Quest</b><span>Three towers of 50 floors. Write code to defeat the monster on each floor.</span></span><span class="route__state" data-step="quest">Not started</span></a></li>
+            <li><a href="assessment.html"><span class="route__num">4</span><span class="route__text"><b>Assessment</b><span>12 questions and one webpage you build yourself. Compare with your pre-test.</span></span><span class="route__state" data-step="assessment">Not started</span></a></li>
+          </ol>
         </div>
       </section>
-      <section class="sec">
-        <div class="stats">
-          <div><b data-count="15">0</b><span>lessons</span></div>
-          <div><b data-count="150">0</b><span>tower floors</span></div>
-          <div><b data-count="12">0</b><span>assessment questions</span></div>
-          <div><b data-count="3">0</b><span>languages</span></div>
-        </div>
-      </section>
-      <section class="sec">
-        <h2>How CodeLearn provides hands-on practice</h2>
-        <div class="paths four">
-          <div class="path">
-            <span class="badge plain">1 · Learn</span>
-            <h3>Short lessons</h3>
-            <p>Learn HTML, CSS and JavaScript with examples and quick checks.</p>
-          </div>
-          <div class="path">
-            <span class="badge plain">2 · Practice</span>
-            <h3>Practice live</h3>
-            <p>Edit code and immediately see what your code produces.</p>
-          </div>
-          <div class="path">
-            <span class="badge plain">3 · Perform</span>
-            <h3>Code missions</h3>
-            <p>Complete real coding tasks with automatic checks and hints.</p>
-          </div>
-          <div class="path">
-            <span class="badge plain">4 · Improve</span>
-            <h3>Assessment + feedback</h3>
-            <p>
-              Show what you learned, compare results, and use feedback to
-              improve.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section class="sec">
-        <h2>Choose a learning track</h2>
+
+      <section class="wrap section" aria-labelledby="learnTitle">
+        <h2 id="learnTitle">What the lessons cover</h2>
         <div class="tracks">
-          <a class="track" data-g="HTML" href="lessons.html"
-            ><span class="trk" data-g="HTML">HTML</span>
-            <h3>Structure</h3>
-            <p>6 parts: tags, page structure, links, images, lists, forms.</p>
-          </a>
-          <a class="track" data-g="CSS" href="lessons.html"
-            ><span class="trk" data-g="CSS">CSS</span>
-            <h3>Style</h3>
-            <p>4 parts: colors, box model, Flexbox, responsive design.</p>
-          </a>
-          <a class="track" data-g="JavaScript" href="lessons.html"
-            ><span class="trk" data-g="JavaScript">JavaScript</span>
-            <h3>Behavior</h3>
-            <p>
-              4 parts: variables, events, decisions, loops. Then a Final Part
-              that combines all three.
-            </p>
-          </a>
+          <a class="track" data-lang="html" href="lessons.html#html"><h3>HTML</h3><p>6 parts: tags, page structure, links, images, lists, tables and forms.</p></a>
+          <a class="track" data-lang="css" href="lessons.html#css"><h3>CSS</h3><p>4 parts: colors, the box model, Flexbox and responsive design.</p></a>
+          <a class="track" data-lang="js" href="lessons.html#js"><h3>JavaScript</h3><p>4 parts: variables, events, decisions and loops. A final part combines all three.</p></a>
         </div>
       </section>
-      <section class="sec">
-        <h2>Pick up where you are</h2>
-        <div class="paths">
-          <a class="path" href="lessons.html"
-            ><span class="badge" data-step="lessons">Not started</span>
-            <h3>Lessons</h3>
-            <p>Learn HTML, CSS and JavaScript step by step.</p>
-          </a>
-          <a class="path" href="lab.html"
-            ><span class="badge" data-step="lab">Not started</span>
-            <h3>Code Quest</h3>
-            <p>Three towers, 150 floors, a unique monster on every floor.</p>
-          </a>
-          <a class="path" href="assessment.html"
-            ><span class="badge" data-step="quiz">Not started</span>
-            <h3>Assessment</h3>
-            <p>Show what you know in 12 questions.</p>
-          </a>
-        </div>
-      </section>
-    <p style="text-align:center;margin:1.5rem 0"><a class="btn pri" href="CodeLearn.apk" download>Download the Android app</a></p>
-</main>
-    <footer>
-      <span class="foot-hero" aria-hidden="true"></span><b>CodeLearn</b> ·
-      Curriculum Development and Evaluation · BTLED-ICT
-    </footer>
-    <script src="js/parts.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/learner-tools.js"></script>
+    </main>
+    <script src="js/data/parts.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/home.js"></script>
   </body>
 </html>
