@@ -1,178 +1,505 @@
-(()=>{
-const $=i=>document.getElementById(i),K="codelearn.tower2",W=window.TOWERS,WK=["html","css","js"];
-let st={w:"",tw:{html:{cl:0,cur:1},css:{cl:0,cur:1},js:{cl:0,cur:1}},xp:0,streak:0,badges:[],mute:0},AC;
-try{const o=JSON.parse(localStorage.getItem(K));if(o)Object.assign(st,o);else{const v=JSON.parse(localStorage.getItem("codelearn.tower"));if(v){st.tw.html={cl:Math.min(50,v.cl||0),cur:v.cur||1};st.xp=v.xp||0;st.streak=v.streak||0;st.badges=v.badges||[];st.mute=v.mute||0}}}catch(e){}
-const tier=f=>f<=20?0:f<=40?1:2,TN=["Easy","Medium","Hard"],tot=()=>WK.reduce((n,k)=>n+st.tw[k].cl,0);
-const TAUNT=["Your code is wrong!","Ha! Check your spelling!","You shall not pass!","Did you close it?","Bug detected, hero!"];
-/* Pixel battle: Tiny RPG Soldier/Orc sprite sheets (assets/sprites). Every floor recolors a base sprite so no two monsters look the same. */
-const SP={si:[6,100],sa:[6,100,1],sh:[4,100,1],sd:[4,100,1],sw:[8,100],oi:[6,100],oa:[6,100,1],oh:[4,100,1],od:[4,100,1],di:[6,100],da:[7,100,1],dh:[4,100,1],dd:[4,100,1],bi:[6,100],ba:[8,100,1],bh:[4,100,1],bd:[4,100,1],sb:[9,100,1]},BOX={s:[41,38,17,22],o:[44,41,22,16],d:[43,38,20,21],b:[42,42,20,16]},KEY={idle:"i",atk:"a",hurt:"h",death:"d",walk:"w",bow:"b"};
-const sc=()=>{const r=document.getElementById("room");return r?Math.min(1.7,Math.max(1,r.clientHeight/270)):1};
-function sprite(k,st,h,flip,filt){const b=BOX[k],s=Math.max(2,Math.round(h/b[3])),id=k+KEY[st],a=SP[id]||SP[k+"i"],n=a[0],fz=a[1],once=a[2];return `<div class="sx${flip?" flp":""}" style="width:${b[2]*s}px;height:${b[3]*s}px;${filt?"filter:"+filt:""}"><div class="fr" style="width:${fz}px;height:${fz}px;background-image:url(assets/sprites/${SP[id]?id:k+"i"}.png);transform:scale(${s}) translate(${-b[0]}px,${-b[1]}px);--w:${(n-1)*fz}px;animation:fr ${(n*(once?.07:id==="sw"?.075:.14)).toFixed(2)}s steps(${n},jump-none) ${once?"1 forwards":"infinite"}"></div></div>`}
-["si","sa","sh","sd","sw","oi","oa","oh","od","di","da","dh","dd","bi","ba","bh","bd","imp","wh"].forEach(n=>{new Image().src="assets/sprites/"+n+".png"});
-/* Monsters. fl=1 means the picture faces right, so it is flipped to face the hero. i/w/a/h/d = idle, walk, attack, hurt, death strips. */
-const MN={"slimeg":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":66,"h":38,"n":{"i":8,"w":8,"a":8,"d":9,"h":4},"ih":17,"iw":27,"x":8,"y":18,"fl":1,"nm":"Green Slime","cap":142},"goblin":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":33,"h":23,"n":{"i":8,"w":8,"a":6,"h":3,"d":4},"ih":16,"iw":17,"x":8,"y":4,"fl":1,"nm":"Goblin Brute","cap":125},"ghostp":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":34,"h":31,"n":{"i":8,"w":8,"a":6,"h":3,"d":4},"ih":15,"iw":27,"x":4,"y":13,"fl":1,"nm":"Shadow Cat","cap":161},"evileye":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":65,"h":38,"n":{"w":8,"a":3,"h":3,"d":9,"i":8},"ih":32,"iw":41,"x":3,"y":3,"fl":1,"nm":"Evil Eye","cap":125},"knight":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":47,"h":38,"n":{"i":8,"w":8,"a":8,"h":3,"d":10},"ih":29,"iw":25,"x":11,"y":6,"fl":0,"nm":"Armored Knight","cap":125},"maw":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":58,"h":44,"n":{"i":8,"w":8,"a":8,"h":3,"d":10},"ih":28,"iw":39,"x":10,"y":13,"fl":1,"nm":"Maw Fiend","cap":125},"darkarm":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":106,"h":65,"n":{"i":8,"w":8,"a":8,"d":4,"h":4},"ih":42,"iw":39,"x":14,"y":20,"fl":1,"nm":"Dark Armor","cap":125},"dragon":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":94,"h":41,"n":{"i":8,"w":8,"a":8,"d":10,"h":4},"ih":32,"iw":64,"x":11,"y":6,"fl":1,"nm":"Fire Dragon","cap":179},"nightborne":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":82,"h":75,"n":{"i":8,"w":6,"a":8,"h":4,"d":10},"ih":30,"iw":35,"x":19,"y":28,"fl":0,"nm":"Night Borne","cap":125},"bringer":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":146,"h":91,"n":{"i":8,"w":8,"a":8,"h":3,"d":10},"ih":56,"iw":47,"x":84,"y":32,"fl":0,"nm":"Bringer of Death","cap":230},"frost":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":190,"h":102,"n":{"i":6,"w":8,"a":8,"h":4,"d":10},"ih":92,"iw":81,"x":55,"y":4,"fl":0,"nm":"Frost Guardian","cap":230},"cthulhu":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":139,"h":73,"n":{"i":8,"w":8,"a":7,"h":4,"d":10},"ih":64,"iw":60,"x":13,"y":6,"fl":1,"nm":"Cthulhu","cap":230},"demonslime":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":214,"h":129,"n":{"i":6,"w":8,"a":8,"h":4,"d":10},"ih":107,"iw":92,"x":81,"y":19,"fl":0,"nm":"Demon Slime","cap":230},"wizard":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":100,"h":75,"n":{"i":8,"w":8,"a":8,"h":4,"d":5},"ih":58,"iw":35,"x":11,"y":14,"fl":1,"nm":"Evil Wizard","cap":230},"m001":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":182,"h":82,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":51,"iw":61,"x":25,"y":20,"fl":1,"nm":"Stone Crab","cap":125},"m002":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":180,"h":115,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":64,"iw":59,"x":26,"y":40,"fl":1,"nm":"Star Urchin","cap":125},"m003":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":159,"h":76,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":64,"iw":58,"x":20,"y":8,"fl":1,"nm":"Eye Worm","cap":125},"m004":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":159,"h":84,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":60,"iw":56,"x":27,"y":13,"fl":1,"nm":"Green Knight","cap":125},"m005":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":172,"h":139,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":70,"iw":74,"x":8,"y":60,"fl":1,"nm":"Cultist","cap":125},"m006":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":144,"h":105,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":60,"iw":45,"x":10,"y":40,"fl":1,"nm":"Ghost","cap":125},"m007":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":166,"h":110,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":77,"iw":71,"x":11,"y":22,"fl":1,"nm":"Black Spider","cap":125},"m008":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":133,"h":98,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":62,"iw":58,"x":26,"y":24,"fl":1,"nm":"Giant Wasp","cap":125},"m009":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":111,"h":53,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":36,"iw":46,"x":17,"y":7,"fl":1,"nm":"Viper","cap":125},"m010":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":147,"h":70,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":58,"iw":59,"x":21,"y":6,"fl":1,"nm":"Octo Mage","cap":125},"m011":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":158,"h":73,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":61,"iw":70,"x":20,"y":8,"fl":1,"nm":"Striped Beast","cap":125},"m012":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":149,"h":75,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":63,"iw":78,"x":16,"y":8,"fl":1,"nm":"Thorn Beast","cap":125},"m013":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":168,"h":110,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":54,"iw":61,"x":25,"y":45,"fl":1,"nm":"Beholder","cap":125},"m014":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":174,"h":73,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":52,"iw":58,"x":18,"y":17,"fl":1,"nm":"Fire Wyrm","cap":125},"m015":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":177,"h":84,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":64,"iw":55,"x":28,"y":9,"fl":1,"nm":"Dragon Knight","cap":125},"m016":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":180,"h":81,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":45,"iw":60,"x":23,"y":25,"fl":1,"nm":"Blue Slime","cap":125},"m017":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":162,"h":70,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":59,"iw":57,"x":16,"y":8,"fl":1,"nm":"Eye Stalker","cap":125},"m018":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":167,"h":80,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":68,"iw":74,"x":18,"y":9,"fl":1,"nm":"Hydra","cap":125},"m019":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":160,"h":70,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":49,"iw":51,"x":30,"y":10,"fl":1,"nm":"Goblin Rogue","cap":125},"m020":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":172,"h":113,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":75,"iw":80,"x":15,"y":27,"fl":1,"nm":"Skeleton Knight","cap":125},"m021":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":144,"h":76,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":56,"iw":54,"x":10,"y":9,"fl":1,"nm":"Bone Roller","cap":125},"m022":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":165,"h":100,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":74,"iw":72,"x":19,"y":23,"fl":1,"nm":"Spike Wolf","cap":125},"m023":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":154,"h":129,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":79,"iw":84,"x":13,"y":39,"fl":1,"nm":"Blue Ogre","cap":125},"m024":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":153,"h":71,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":53,"iw":55,"x":14,"y":6,"fl":1,"nm":"Witch","cap":125},"m025":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":161,"h":134,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":93,"iw":84,"x":9,"y":31,"fl":1,"nm":"Fire Demon","cap":125},"m026":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":158,"h":93,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":49,"iw":66,"x":19,"y":35,"fl":1,"nm":"Sabertooth","cap":125},"m027":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":178,"h":78,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":52,"iw":56,"x":23,"y":15,"fl":1,"nm":"Lion Beast","cap":125},"m028":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":182,"h":142,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":44,"iw":34,"x":38,"y":86,"fl":1,"nm":"Ice Tome","cap":125},"m029":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":155,"h":96,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":54,"iw":34,"x":11,"y":30,"fl":1,"nm":"Fire Tome","cap":125},"m030":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":168,"h":140,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":60,"iw":60,"x":11,"y":70,"fl":1,"nm":"Winged Eye","cap":125},"m031":{"r":{"i":0,"w":1,"a":2,"h":3,"d":4},"w":168,"h":80,"n":{"i":8,"w":8,"a":10,"d":12,"h":4},"ih":60,"iw":59,"x":26,"y":9,"fl":1,"nm":"Naga","cap":125}};
-const POOLS=[["slimeg","evileye","m002","m006","m008","m016","m021","m028","goblin","m001","m003","m007","m009","m019","m024","m029"],["ghostp","nightborne","m005","m011","m017","m020","m026","knight","m004","m010","m012","m018","m022","m027"],["maw","dragon","m014","m023","m030","darkarm","m013","m015","m025","m031"]],BOSSL=[["demonslime","wizard","bringer","frost","cthulhu"],["wizard","frost","demonslime","bringer","cthulhu"],["bringer","demonslime","frost","wizard","cthulhu"]],FLY=new Set(["evileye","m002","m006","m008","m013","m028","m029","m030"]),KEYM={idle:"i",atk:"a",hurt:"h",death:"d",walk:"w"};
-const mkind=(g,boss)=>{const t=Math.floor(g/50),fl=g%50+1;if(boss)return BOSSL[t][fl/10-1];const p=POOLS[tier(fl)];return p[(fl-1+t*5)%p.length]};
-/* Floor names always match the monster: the topic word stays, the creature word becomes the monster's real name. */
-const fname=(w,f)=>{const o=W[w].N[f-1],nm=MN[mkind(W[w].off+f-1,f%10==0)].nm;if(f%10==0)return nm;const p=o.split(" ");return p.length>1?p.slice(0,-1).join(" ")+" "+nm:nm};
-function msprite(k,s,h,flip,filt){const m=MN[k],n=m.n[s]||m.n.i,st=m.n[s]?s:"i",once=st!=="i"&&st!=="w",z=Math.min(h/m.ih,m.cap*sc()/m.iw);return `<div class="sx${flip?" flp":""}" style="width:${m.iw*z}px;height:${m.ih*z}px;${filt?"filter:"+filt:""}"><div class="fr" style="width:${m.w}px;height:${m.h}px;background-image:url(assets/mon/${k}.png);background-position:0 ${-m.r[st]*m.h}px;transform:scale(${z}) translate(${-m.x}px,${-m.y}px);--w:${(n-1)*m.w}px;--y:${-m.r[st]*m.h}px;animation:frm ${(n*(st==="w"?.06:once?.07:.12)).toFixed(2)}s steps(${n},jump-none) ${once?"1 forwards":"infinite"}"></div></div>`}
-document.head.appendChild(Object.assign(document.createElement("style"),{textContent:"@keyframes frm{from{background-position:0 var(--y)}to{background-position:calc(-1*var(--w)) var(--y)}}"}));
-const HERO={sword:{n:"Swordsman",d:"Charges in with a blade.",f:"",say:["My blade never misses!","Clean cut. Clean code!","Next floor, here I come!"]},
-bow:{n:"Archer",d:"Shoots arrows from afar.",f:"hue-rotate(80deg)",say:["Bullseye!","Right on target, like your code!","One arrow was enough."]},
-magic:{n:"Mage",d:"Casts a random spell each time.",f:"hue-rotate(210deg) saturate(1.4)",say:["Magic and logic win again!","That spell compiled perfectly!","Knowledge is my mana."]}};
-const FD={g:0,b:0,k:"slimeg",h:90,st:"idle"};let HD="idle",bgW="";
-function foeSet(s,ms,g,b){if(g!=null){FD.g=g;FD.b=b;FD.k=mkind(g,b);FD.h=(b?225:135+tier(f)*20)*sc()}FD.st=s;$("mon").parentNode.classList.toggle("lng",s==="atk"&&!FD.run);const NW=MN[FD.k];$("mon").innerHTML=msprite(FD.k,KEYM[s]||"i",FD.h,(NW.fl?1:0)^(FD.rev?1:0),FD.b?`drop-shadow(0 0 10px hsl(${FD.g*47%360} 90% 55%))`:"");if(ms)setTimeout(()=>{if(FD.st===s)foeSet("idle")},ms)}
-function heroSet(s,ms,fl){HD=s;$("hsp").parentNode.classList.toggle("lng",s==="atk"&&(st.wp||"sword")!=="sword");$("hsp").innerHTML=sprite("s",s,140*sc(),fl?1:0,HERO[st.wp||"sword"].f);if(ms)setTimeout(()=>{if(HD===s)heroSet("idle")},ms)}
-function bgInner(t){let s=7+t*3;const r=()=>(s=(s*9301+49297)%233280)/233280;
-const P=[["#1c1428","#2b2040","#34274a","#6b4a2a","#ffb347","#3d3350"],["#0c1a2e","#15294a","#1d3760","#2a3f5a","#7fe0ff","#24456f"],["#220c10","#3a1519","#4a1c20","#5a2a1a","#ff6a2a","#55231f"]][t];
-let o=`<rect width="96" height="33" fill="${P[0]}"/>`;
-for(let y=0;y<27;y+=3)for(let x=-(y/3%2)*4;x<96;x+=8)o+=`<rect x="${x}" y="${y}" width="7" height="2" fill="${r()<.5?P[1]:P[2]}"/>`;
-[20,48,76].forEach(x=>{o+=`<rect x="${x-3}" y="5" width="7" height="13" fill="#000a"/><rect x="${x-1}" y="3" width="3" height="2" fill="#000a"/><rect x="${x-2}" y="6" width="5" height="11" fill="${P[4]}" opacity=".2" class="bgw"/><rect x="${x-3}" y="18" width="7" height="1" fill="${P[5]}"/>`});
-[8,88].forEach(x=>{o+=`<rect x="${x-7}" y="7" width="16" height="16" fill="${P[4]}" opacity=".09" class="bgw"/><rect x="${x}" y="16" width="2" height="7" fill="${P[3]}"/><rect x="${x-1}" y="15" width="4" height="1" fill="#000"/><g class="bfl"><rect x="${x-1}" y="11" width="4" height="4" fill="${P[4]}"/><rect x="${x}" y="9" width="2" height="3" fill="${P[4]}"/><rect x="${x}" y="12" width="2" height="2" fill="#fff3a0"/></g>`});
-o+=`<rect y="27" width="96" height="6" fill="${P[0]}"/><rect y="27" width="96" height="1" fill="#000"/>`;
-for(let y=28;y<33;y+=2)for(let x=-(y%4?3:0);x<96;x+=6)o+=`<rect x="${x}" y="${y}" width="5" height="1" fill="${(x+y)%12<6?P[1]:P[5]}"/>`;
-if(t===1)for(let i=0;i<9;i++){const x=Math.floor(r()*92),h=3+Math.floor(r()*5),c=i%2?"#7fe0ff":"#e08aff";o+=`<rect x="${x}" y="${27-h}" width="2" height="${h}" fill="${c}"/><rect x="${x}" y="${27-h-1}" width="1" height="1" fill="#fff"/><rect x="${x+2}" y="${27-h+1}" width="1" height="${h-1}" fill="#0006"/>`}
-if(t===2)o+=`<rect y="31" width="96" height="2" fill="#ff6a2a" class="bgw"/><rect y="30" width="96" height="1" fill="#ffb347" opacity=".5" class="bgw"/>`;
-if(t===0)[14,70].forEach(x=>{o+=`<rect x="${x}" y="25" width="3" height="2" fill="#d8c8a0"/><rect x="${x+3}" y="26" width="2" height="1" fill="#d8c8a0"/>`});
-for(let i=0;i<8;i++)o+=`<rect class="bem" x="${Math.floor(r()*94)}" y="${20+Math.floor(r()*7)}" width="1" height="1" fill="${P[4]}" style="animation-delay:-${(r()*3).toFixed(1)}s"/>`;
-return o}
+/* Code Quest rules: three 50-floor towers. Read the quest, write code, attack; a correct answer defeats the monster.
+   Floors are in data/towers.js, hints in data/hints.js. quest-stage.js draws, quest-audio.js plays sound.
 
-/* Backgrounds: one painted scene per tower and difficulty zone (floors 1-20, 21-40, 41-50). BY = how far down the picture the arena window sits (%). */
-const BY={"html-0":84,"html-1":97,"html-2":82,"css-0":97,"css-1":89,"css-2":100,"js-0":97,"js-1":82,"js-2":100};
-function bgDraw(){const k=w+"-"+tier(f);if(bgW===k)return;bgW=k;$("bgs").innerHTML=bgInner({html:0,css:1,js:2}[w]);const bi=$("bgi");bi.style.backgroundImage=`url(assets/bg/${k}.webp)`;bi.style.backgroundPosition="center "+(BY[k]!=null?BY[k]:90)+"%"}
-function vfx(k,n,fw,fh,sc,css,ms){const a=$("mon").getBoundingClientRect(),r=room.getBoundingClientRect(),d=document.createElement("div");d.className="vf";d.style.cssText=`left:${a.left-r.left+a.width/2}px;bottom:${r.bottom-a.bottom+a.height*.25}px;width:${fw}px;height:${fh}px;background-image:url(assets/sprites/${k}.png);transform:translate(-50%,0) scale(${sc});--w:${(n-1)*fw}px;animation:fr ${ms}ms steps(${n},jump-none) 1 forwards;${css}`;room.appendChild(d);setTimeout(()=>d.remove(),ms+80)}
-const impact=b=>{vfx("imp",4,64,48,b?7:5,"",450);if(b)vfx("wh",19,64,48,8,"filter:sepia(1) saturate(6) hue-rotate(-25deg)",950)};
-function chk(d,raw,c,logs){if(typeof c==="function")return c(d,raw,logs)||0;if(Array.isArray(c))return c[0].test(raw)?0:c[1];if(c.log)return c.log.test(logs.join("\n"))?0:c.m;
-const m=c.match(/^([^~@>]+?)(?:>=(\d+)|~(.*)|@(\w+)(?:~(.*))?)?$/),sel=m[1];let els;try{els=[...d.querySelectorAll(sel)]}catch(e){return 0}
-if(m[2])return els.length>=+m[2]?0:`You need at least ${m[2]} <${sel}> (you have ${els.length}).`;
-if(m[3]!=null)return els.some(e=>e.textContent.toLowerCase().includes(m[3].toLowerCase()))?0:`The ${sel} should contain the words "${m[3]}".`;
-if(m[4])return els.some(e=>{const v=e.getAttribute(m[4]);return v!=null&&v.toLowerCase().includes((m[5]||"").toLowerCase())&&(m[5]!==undefined||v.trim()!=="")})?0:`Give your ${sel} a ${m[4]} attribute${m[5]?` containing "${m[5]}"`:" with a value"}.`;
-return els.length?0:`Add a <${sel.replace(/\[.*/,"")}> element${/\s/.test(sel)?" ("+sel+")":""}.`}
-const snd=(fr,d=.12,t="square")=>{if(st.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=fr;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}};
-const BD=[["First Blood",()=>tot()>=1],["Boss Slayer",()=>tot()>=10],["Perfect x5",()=>st.streak>=5],["HTML Champion",()=>st.tw.html.cl>=50],["CSS Champion",()=>st.tw.css.cl>=50],["JS Champion",()=>st.tw.js.cl>=50],["Triple Crown",()=>tot()>=150]];
-function toast(m){const t=document.createElement("div");t.className="tw-toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3000)}
-const ed=$("ed"),room=$("room"),fr=$("fr"),frj=$("frj"),con=$("con");let w="html",f=1,hearts=3,miss=0,busy=0,tm,last="",previewOnly=false;
-const rankN=[[150,"Grand Champion"],[100,"Web Wizard"],[60,"Code Knight"],[30,"Tag Apprentice"],[0,"Novice Web Hero"]];
-const T=()=>st.tw[w],FL=()=>W[w].F[f-1];
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));const k="codelearn.v5",s=JSON.parse(localStorage.getItem(k))||{},c=st.tw.html.cl;s.missions=[0,1,2].filter(i=>c>=[5,10,15][i]);if(c>=50)s.bonus=true;s.xp=Math.min(750,Math.round(c/50*750));localStorage.setItem(k,JSON.stringify(s))}catch(e){}};
-const prev=()=>{if(w==="js"){live();return}if(ed.value===last)return;last=ed.value;fr.srcdoc=ed.value};
-/* pick screen */
-function cards(){$("cards").innerHTML=WK.map(k=>{const c=st.tw[k].cl;return `<button class="tw-card" data-w="${k}"><span class="trk" data-g="${W[k].tag}">${W[k].tag}</span><h3>${W[k].n}</h3><p>${W[k].d}</p><b>${c} / 50 floors${c>=50?" · Cleared!":""}</b><i><u style="width:${c*2}%"></u></i></button>`}).join("")}
-function pickScreen(){$("pick").hidden=false;$("game").hidden=true;cards()}
-function enter(k){w=k;st.w=k;$("pick").hidden=true;$("game").hidden=false;$("fr").hidden=k==="js";$("frj").hidden=k!=="js";con.hidden=k!=="js";$("run").hidden=k!=="js";$("mapT").textContent=W[k].n+" map";
-$("map").innerHTML=Array.from({length:50},(_,i)=>`<button data-t="${tier(i+1)}" data-n="${i+1}" aria-label="Floor ${i+1}">${i+1}</button>`).join("");
-last="";load(Math.min(T().cur,T().cl+1,50));save()}
-function load(n,anim){const hb=room.querySelector(".hsay");if(hb)hb.hidden=true;hl=0;hparts=[];$("hb").hidden=true;$("hb").innerHTML="";hintBtn();f=Math.max(1,Math.min(50,n));previewOnly=f>T().cl+1;T().cur=f;hearts=3;miss=0;busy=0;const t=tier(f),fl=FL(),done=f<=T().cl,g=W[w].off+f-1,boss=f%10==0;
-ed.value=fl[1]||"<!-- Write your code below -->\n";if(w==="js"){con.textContent="Console output appears here.";con.className="tw-con"}prev();
-room.className="tw-room"+(anim?" enter":"")+(boss&&!done?" bossIn":"");room.dataset.w=w;room.dataset.t=t;const tt=tot();room.dataset.r=tt>=150?4:tt>=100?3:tt>=60?2:tt>=30?1:0;
-$("fl").textContent="FLOOR "+f;$("pill").textContent=TN[t];$("pill").dataset.t=t;
-foeSet("idle",0,g,boss);heroSet("idle");bgDraw();$("mn").textContent=fname(w,f);
-$("hp").style.width=done?"0%":"100%";$("up").hidden=true;$("atk").disabled=false;
-if(boss&&!done){const b=$("ban");b.textContent=f==50?"FINAL BOSS":"BOSS FLOOR";b.classList.remove("on");void b.offsetWidth;b.classList.add("on");snd(110,.5,"sawtooth")}
-const skillLabel=w==="html"?"HTML structure":w==="css"?"CSS design":"JavaScript behavior";$("task").innerHTML=`<b>${previewOnly?"Preview floor. ":boss?"Boss floor. ":"Quest. "}</b><span class="tw-pill">${skillLabel}</span><p>`+fl[0].replace(/^(BOSS: |FINAL BOSS: )/,"").replace(/</g,"&lt;")+"</p>"+(previewOnly?`<small class="tw-preview-note">Preview mode: explore and test this mission. It will not change your cleared floors or XP.</small>`:"");
-$("fb").textContent=done?"You already cleared this floor. Replay it for practice.":"";$("fb").className="fb";draw();ed.focus({preventScroll:true})}
-function draw(){const r=rankN.find(x=>tot()>=x[0])[1];$("rank").textContent=r;const c=T().cl;$("stat").textContent=`${W[w].n}: ${c} / 50 cleared · ${TN[tier(Math.min(50,c+1))]} zone${st.streak>1?" · Streak x"+st.streak:""}`;
-$("xpt").textContent=st.xp+" XP · Level "+(1+Math.floor(st.xp/200));$("xpb").style.width=(st.xp%200)/2+"%";
-$("bd").innerHTML=BD.map(b=>`<span class="${st.badges.includes(b[0])?"on":""}">${b[0]}</span>`).join("");$("mute").textContent="Sound: "+(st.mute?"off":"on");$("hearts").innerHTML=[0,1,2].map(i=>`<i class="${i<hearts?"":"x"}"></i>`).join("");
-const bs=$("map").children;for(let i=0;i<bs.length;i++){const n=i+1,k=n<=c?"done":n==c+1?"cur":"preview",cn=k+(n==f?" cur":"");bs[i].disabled=false;bs[i].title=n<=c?`Floor ${n} · completed`:n==c+1?`Floor ${n} · next mission`:`Floor ${n} · preview (complete earlier floors to unlock)`;bs[i].setAttribute("aria-label",bs[i].title);if(bs[i].className!==cn)bs[i].className=cn}}
-function say(t){const s=$("say");s.textContent=t;s.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>s.classList.remove("on"),2200)}
-function fb(m,c){$("fb").textContent=m;$("fb").className="fb "+c}
+   Saved game (localStorage "codelearn.tower2"):
+   w last tower, wp hero, tw.{html,css,js} = { cl: floors cleared, cur: floor open }, xp, streak, badges, mute, nomusic */
+(() => {
+  "use strict";
+  const { esc, clamp, store, KEY, toast, INFINITE_LOOP, TOWER_KEYS, FLOORS_PER_TOWER } = CL;
+  const TOWERS = window.TOWERS;
+  const $ = (id) => document.getElementById(id);
 
-function explainIssue(message){const m=String(message||"").toLowerCase();if(/closing|close|unclosed|end tag/.test(m))return"HTML elements usually need a matching closing tag, such as </p> for <p>. Check that tags are nested in the correct order.";if(/spelling|missing|expected|not found|need/.test(m))return"Compare your code with the task requirements. Check exact tag, attribute, selector, property, and value spelling; capitalization can matter in JavaScript.";if(/error|undefined|syntax|unexpected/.test(m))return"Read the first error carefully. Check brackets, parentheses, quotation marks, semicolons, and whether each name is spelled consistently.";if(/loop|too long|timeout/.test(m))return"Make sure repeated instructions have a stopping condition so the browser can finish running your code.";if(w==="css")return"CSS needs a selector followed by braces, with each property written as property: value; inside the rule.";if(w==="js")return"JavaScript instructions must use valid syntax. Check variable names, matching brackets, and where your code runs.";return"Break the task into small parts, compare each requirement with your code, and use the hint ladder for a guided clue."}
-function conf(){}
-/* attacks: each returns how long until the hit lands */
-const SPELL={"fireball": [[72, 32, 6], [64, 56, 13]], "ice-shard": [[68, 32, 6], [70, 66, 14]], "lightning-bolt": [[72, 32, 10], [64, 64, 12]], "arcane-bolt": [[68, 32, 8], [66, 64, 15]], "holy-lance": [[72, 28, 8], [72, 72, 17]], "water-bolt": [[56, 28, 6], [72, 52, 18]]};let lastSpell="";
-function fly(url,w,h,n,s,x,y,dx,ms,anim){const d=document.createElement("div");d.style.cssText=`position:absolute;z-index:6;pointer-events:none;image-rendering:pixelated;left:${x}px;bottom:${y}px;width:${w}px;height:${h}px;background-image:url(${url});scale:${s};--w:${(n-1)*w}px;${n>1?`animation:fr ${anim||ms}ms steps(${n},jump-none) ${anim?1:"infinite"} forwards`:""}`;room.appendChild(d);if(dx)d.animate([{translate:"0 0"},{translate:dx+"px 0"}],{duration:ms,fill:"forwards"});setTimeout(()=>d.remove(),ms)}
-function shake(){room.classList.remove("shk");void room.offsetWidth;room.classList.add("shk")}
-function nudge(el,px){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;el.animate([{translate:"0 0"},{translate:px+"px 0"},{translate:"0 0"}],{duration:280,easing:"steps(4)"})}
-/* The hero runs to the monster, slashes, then runs back to his spot. */
-function runAttack(){const hw=$("hsp").parentNode,still=matchMedia("(prefers-reduced-motion:reduce)").matches,h=$("hsp").getBoundingClientRect(),m=$("mon").getBoundingClientRect(),dx=still?0:Math.max(0,m.left-h.right-34*sc()),run=dx?Math.round(Math.min(520,Math.max(260,dx*2.4))):0;
-let go=null;if(dx){heroSet("walk");go=hw.animate([{translate:"0 0"},{translate:dx+"px 0"}],{duration:run,easing:"cubic-bezier(.3,0,.7,1)",fill:"forwards"})}
-setTimeout(()=>heroSet("atk"),run);
-setTimeout(()=>{foeSet("hurt",350);impact(0);shake();nudge($("mon").parentNode,16);snd(200,.08,"sawtooth")},run+300);
-setTimeout(()=>{if(go){heroSet("walk",0,1);hw.animate([{translate:dx+"px 0"},{translate:"0 0"}],{duration:Math.round(run*.8),easing:"ease-out"}).onfinish=()=>{if(HD==="walk")heroSet("idle")};go.cancel()}else heroSet("idle")},run+430);
-return run+300}
-function strike(){const wp=st.wp||"sword";if(wp==="sword")return runAttack();
-const R=room.getBoundingClientRect(),h=$("hsp").getBoundingClientRect(),m=$("mon").getBoundingClientRect(),x=h.right-R.left-20,y=R.bottom-h.bottom+h.height*.3,tx=m.left+m.width/2-R.left,dx=tx-x-30;
-if(wp==="bow"){heroSet("bow",650);setTimeout(()=>{snd(700,.08);fly("assets/sprites/arrow.png",32,32,1,3,x,y,dx,220)},440);setTimeout(()=>{foeSet("hurt",350);impact(0)},660);return 660}
-const names=Object.keys(SPELL).filter(k=>k!==lastSpell),k=lastSpell=names[Math.floor(Math.random()*names.length)],[F,I]=SPELL[k];snd(880,.25,"triangle");
-fly(`assets/fx/${k}-flight.png`,F[0],F[1],F[2],2.5,x,y,dx,350);
-setTimeout(()=>{foeSet("hurt",350);fly(`assets/fx/${k}-impact.png`,I[0],I[1],I[2],2.5,tx-I[0]/2,y,0,750,750)},350);return 350}
-function heroTalk(){let b=room.querySelector(".hsay");if(!b){b=document.createElement("div");b.className="hsay";b.setAttribute("role","status");b.style.cssText="position:absolute;z-index:7;left:4%;top:34%;max-width:46%;background:#fff;color:#1b2340;border:3px solid #1b2340;padding:.35rem .6rem;font-weight:700;font-size:.9rem";room.appendChild(b)}const L=HERO[st.wp||"sword"].say;b.textContent=L[Math.floor(Math.random()*L.length)];b.hidden=false;clearTimeout(b.t);b.t=setTimeout(()=>b.hidden=true,3500)}
-/* hero select, shown after picking a tower */
-function heroes(k){$("cards").innerHTML=Object.entries(HERO).map(([id,h])=>`<button class="tw-card" data-h="${id}" data-w2="${k}"><span style="display:flex;justify-content:center">${sprite("s","idle",110,0,h.f)}</span><h3>${h.n}</h3><p>${h.d}</p></button>`).join("")+`<button class="btn" data-back>Back to towers</button>`}
-/* Dust kicked up while a monster runs (flying monsters leave none). */
-function foeGait(dur){if(matchMedia("(prefers-reduced-motion:reduce)").matches||dur<80||FLY.has(FD.k))return;const el=$("mon"),ms=130;let n=0;const t=setInterval(()=>{if(++n>dur/ms*2){clearInterval(t);return}const r=room.getBoundingClientRect(),m=el.getBoundingClientRect(),d=document.createElement("i");d.style.cssText=`position:absolute;z-index:2;pointer-events:none;width:8px;height:8px;background:#e3d3ac;left:${m.right-r.left-8}px;bottom:${r.bottom-m.bottom+2}px`;room.appendChild(d);d.animate([{translate:"0 0",opacity:.9,scale:1},{translate:"16px -12px",opacity:0,scale:2}],{duration:380,easing:"steps(4)"}).onfinish=()=>d.remove()},ms/2)}
-/* A wrong answer: the monster runs at the hero, strikes, then backs off. */
-function foeRun(){const fw=$("mon").parentNode,still=matchMedia("(prefers-reduced-motion:reduce)").matches,h=$("hsp").getBoundingClientRect(),m=$("mon").getBoundingClientRect(),dx=still?0:Math.max(0,m.left-h.right-14*sc()),run=dx?Math.round(Math.min(560,Math.max(280,dx*2.6))):0,am=Math.round((MN[FD.k].n.a||6)*70);FD.run=dx>0;FD.rev=0;
-let go=null;if(dx){foeSet("walk");go=fw.animate([{translate:"0 0"},{translate:-dx+"px 0"}],{duration:run,easing:"cubic-bezier(.3,0,.7,1)",fill:"forwards"});foeGait(run)}
-setTimeout(()=>foeSet("atk"),run);
-setTimeout(()=>{heroSet("hurt",350);shake();nudge($("hsp").parentNode,-14);snd(160,.1,"sawtooth")},run+Math.round(am*.55));
-setTimeout(()=>{if(go){FD.rev=1;foeSet("walk");fw.animate([{translate:-dx+"px 0"},{translate:"0 0"}],{duration:Math.round(run*.9),easing:"ease-out"}).onfinish=()=>{FD.rev=0;if(FD.st==="walk")foeSet("idle")};go.cancel();foeGait(run*.9)}else foeSet("idle");FD.run=0},run+am);
-return run+am+Math.round(run*.9)+80}
-function pop(c){if(c==="atk"){return strike()}else return foeRun()}
-/* JavaScript tower: run the learner's code in a sandboxed iframe (no access to this page) and report back the page and console */
-const HARN=(act,id)=>`<script>/*${id}*/(function(){var L=[],E=null;console.log=console.error=console.warn=console.info=function(){L.push([].slice.call(arguments).map(function(a){try{return typeof a=="object"?JSON.stringify(a):String(a)}catch(e){return String(a)}}).join(" "))};window.onerror=function(m){E=m;return true};addEventListener("load",function(){setTimeout(function(){try{${act||""}}catch(e){E=E||String(e)}setTimeout(function(){parent.postMessage({id:"${id}",html:document.documentElement.outerHTML,logs:L,err:E},"*")},250)},30)})})()<\/script>`;
-let rid=0;const pend={};
-addEventListener("message",e=>{const m=e.data;if(m&&m.id&&pend[m.id]&&e.source===frj.contentWindow){pend[m.id](m);delete pend[m.id]}});
-function runJS(code,act){return new Promise(res=>{const id="r"+(++rid);pend[id]=res;setTimeout(()=>{if(pend[id]){delete pend[id];res({timeout:1,logs:[],err:null,html:""})}},3000);frj.srcdoc=HARN(act,id)+code})}
-let lv=0;async function live(){const my=++lv,c=ed.value;if(LOOP.test(c)){showCon({logs:[],err:"while(true) or for(;;) never stops."});return}const r=await runJS(c,"");if(my!==lv)return;showCon(r);if(r.html)fr.srcdoc=r.html}
-const LOOP=/while\s*\(\s*(true|1)\s*\)|for\s*\(\s*;\s*;\s*\)/;
-function showCon(r){const t=(r.logs||[]).join("\n");con.textContent=(t||"(no console output)")+(r.err?"\nError: "+r.err:"");con.className="tw-con"+(r.err?" err":"")}
-async function judge(q){const fl=FL(),raw=ed.value;let d,logs=[];
-if(w==="js"){if(LOOP.test(raw))return"Careful: while(true) or for(;;) never stops. Add a way to end the loop.";const r=await runJS(raw,fl[3]);if(!q)showCon(r);if(r.timeout)return"Your code took too long. Check for a loop that never ends.";if(r.err)return"Error in your code: "+r.err;d=new DOMParser().parseFromString(r.html,"text/html");logs=r.logs}
-else d=new DOMParser().parseFromString(raw,"text/html");
-for(const c of fl[2]){const m=chk(d,raw,c,logs);if(m)return m}return 0}
-async function attack(){if(busy)return;busy=1;$("atk").disabled=true;const bad=await judge();$("atk").disabled=false;
-if(bad){snd(140,.2,"sawtooth");miss++;hearts--;const dur=pop("hurt");busy=1;setTimeout(()=>{if(hearts>0)busy=0},dur);say(TAUNT[Math.floor(Math.random()*5)]);
-if(hearts<=0){st.streak=0;save();fb("Defeated! You ran out of hearts, so you go back to Floor 1. Your cleared floors and XP are kept. Tip: press the Hint button if you are stuck.","no");setTimeout(()=>{heroSet("death");say("Hahaha! Go back!")},dur+100);setTimeout(()=>{snd(196,.5,"sawtooth");load(1);save();toast("Back to Floor 1. Try again!")},dur+1900)}else fb("Not quite yet. "+bad+"\nLearning tip: "+explainIssue(bad)+(miss>=2?" (Stuck? Press the Hint button.)":""),"no");draw();return}
-const hit=pop("atk");snd(300,.1);const boss=f%10==0,fresh=f>T().cl,recordClear=fresh&&!previewOnly,gain=(10+tier(f)*10+(boss?40:0)+(miss?0:10))*(recordClear?1:0);if(recordClear)st.streak=miss?0:st.streak+1;const sb=recordClear&&!miss?Math.min(st.streak,5)*5:0;
-setTimeout(()=>{$("hp").style.width="0%";const dm=$("dmg");dm.textContent="-"+(100+f*5);dm.classList.remove("on");void dm.offsetWidth;dm.classList.add("on");say(boss?"Impossible!":"Noooo!");foeSet("death");if(boss)impact(1)},hit+150);setTimeout(heroTalk,hit+800);
-setTimeout(()=>{if(recordClear){T().cl=f;st.xp+=gain+sb;BD.forEach(b=>{if(!st.badges.includes(b[0])&&b[1]()){st.badges.push(b[0]);setTimeout(()=>toast("Badge unlocked: "+b[0]),900)}});save()}conf();[523,659,784,1047].forEach((q,i)=>setTimeout(()=>snd(q,.18,"triangle"),i*110));draw();const learned=FL()[0].split(/(?<=\.) /)[0].replace(/^(BOSS: |FINAL BOSS: )/,"");const takeaway=w==="html"?"HTML tags give content its structure and meaning.":w==="css"?"CSS rules control how elements look and how a page is arranged.":"JavaScript runs instructions and responds to events or data.";
-fb(previewOnly?`Preview complete! You tested ${fname(w,f)}. Your cleared floors and XP were not changed.`:f==50?`LEGEND! You cleared all 50 floors of the ${W[w].n} and beat ${fname(w,50)}!`:`Floor cleared! ${gain?"+"+(gain+sb)+" XP"+(miss?"":" (perfect bonus)")+". ":""}You learned: ${learned} ${takeaway}`,"ok");
-if(f<50&&!previewOnly)$("up").hidden=false;$("atk").disabled=true},hit+900)}
-$("atk").onclick=attack;$("run").onclick=async()=>{if(LOOP.test(ed.value)){showCon({logs:[],err:"while(true) or for(;;) never stops."});return}showCon(await runJS(ed.value,FL()[3]));live()};
-$("mute").onclick=()=>{st.mute=st.mute?0:1;save();draw()};
-let hl=0,hparts=[];
-const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const HL=["Need a hint?","Show a clearer clue","Show a worked example","Hints used"];
-function hintBtn(){$("hint").textContent=HL[Math.min(hl,3)]}
-$("hint").onclick=async()=>{const H=window.HINTS&&window.HINTS[w]&&window.HINTS[w][f-1];if(!H){fb("Read the quest again, one small step at a time.","ok");return}
-if(hl>=3)return;hl++;
-if(hl===1)hparts.push(`<p><b>Hint 1.</b> ${esc(H[0])}</p>`);
-else if(hl===2){$("hint").disabled=true;const m=await judge(true);$("hint").disabled=false;hparts.push(`<p><b>Hint 2. Here is what your code needs next:</b> ${m?esc(m):"Your code looks complete. Press Attack!"}</p>`)}
-else{const lab=w==="css"&&!/<style>/.test(H[1])?"Add this inside your style tag":w==="js"?"Add this inside your script tag":"Write this";hparts.push(`<p><b>Answer.</b> ${lab}. Try typing it yourself so you remember it next time:</p><pre>${esc(H[1])}</pre><small>You can select and copy this code.</small>`)}
-$("hb").innerHTML=hparts.join("");$("hb").hidden=false;hintBtn();snd(520,.08,"triangle")};
-$("rst").onclick=()=>{ed.value=FL()[1]||"<!-- Write your code below -->\n";prev()};
-$("chg").onclick=()=>{save();pickScreen()};
-const RMd=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?0:800;
-$("up").onclick=()=>{snd(330,.15);room.classList.add("climb");heroSet("walk");setTimeout(()=>load(f+1,1),RMd())};
-$("map").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)load(+b.dataset.n)};
-$("cards").onclick=e=>{if(e.target.closest("[data-back]")){cards();return}const b=e.target.closest(".tw-card");if(!b)return;if(b.dataset.h){st.wp=b.dataset.h;enter(b.dataset.w2)}else heroes(b.dataset.w)};
-let pt;ed.addEventListener("input",()=>{clearTimeout(pt);pt=setTimeout(prev,450)});
-ed.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key=="Enter"){e.preventDefault();attack()}else if(e.key=="Tab"&&!e.shiftKey){e.preventDefault();ed.setRangeText("  ",ed.selectionStart,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input"))}});
-/* Chiptune music for the towers. Made live with the browser's sound engine, so there are no audio files. */
-const MUS=(()=>{const T={html:{bpm:112,ch:[[48,0],[45,1],[41,0],[43,0]]},css:{bpm:100,ch:[[50,0],[45,0],[47,1],[43,0]]},js:{bpm:132,ch:[[45,1],[41,0],[48,0],[43,0]]}},TRI=[[0,4,7,12],[0,3,7,12]],PA=[0,1,2,1,2,1,0,1],PB=[0,2,1,2,3,2,1,2];
-let tm=0,nx=0,sp=0,bar=0,mg=null,nb=null,armed=0,lb=0;
-const hz=m=>440*Math.pow(2,(m-69)/12);
-function tone(t,m,d,ty,v){const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.02)}
-function hat(t,v,d){d=d||.05;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=nb;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g);g.connect(mg);s.start(t);s.stop(t+d+.01)}
-function snare(t){hat(t,.08,.14);tone(t,190,.1,"triangle",.06)}
-/* Boss theme: D minor, fast, driving bass, four-on-the-floor kick, snare, and a quick sawtooth lead. The final boss goes faster with a doubled lead. */
-function bnote(t){const fin=f===50,[root,mn]=[[50,1],[46,0],[48,0],[45,0]][bar%4],tri=[0,mn?3:4,7,12],a=bar%2?[3,2,1,2,3,1,0,1][sp]:[0,2,1,3,2,1,3,2][sp];tone(t,root-12,.13,"square",sp%2?.05:.08);if(sp%2===0)kick(t);if(sp===2||sp===6)snare(t);hat(t,.03);tone(t,root+12+tri[a],.12,"sawtooth",.022);if(sp===0)tone(t,root+24,.55,"square",.02);if(fin&&sp%2===0)tone(t,root+24+tri[a],.1,"square",.02)}
-function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.16)}
-function note(t){if(f%10===0)return bnote(t);const P=T[w]||T.html,boss=false,[root,mn]=P.ch[bar%4],tri=TRI[mn],lead=(bar%2?PB:PA)[sp];
-if(sp===0||sp===4){tone(t,root-12,.28,"square",.05);kick(t)}if(sp===6&&bar%2)tone(t,root-12+7,.2,"square",.04);
-tone(t,root+24+tri[lead%4]-(lead>3?12:0),.2,boss?"square":"triangle",boss?.022:.05);if(sp%2)hat(t,boss?.035:.02)}
-function tick(){const bs=f%10===0?(f===50?2:1):0;if(bs!==lb){lb=bs;sp=0;bar=0;nx=AC.currentTime+.06;try{mg.gain.setTargetAtTime(bs?.75:.55,AC.currentTime,.15)}catch(e){}}const P=T[w]||T.html,len=60/(bs?(bs===2?176:156):P.bpm)/2;while(nx<AC.currentTime+.25){note(nx);nx+=len;if(++sp===8){sp=0;bar++}}}
-function start(){mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination);mg.gain.linearRampToValueAtTime(.55,AC.currentTime+.8);if(!nb){nb=AC.createBuffer(1,AC.sampleRate*.1,AC.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}nx=AC.currentTime+.1;sp=0;bar=0;tm=setInterval(tick,50)}
-function stop(){clearInterval(tm);tm=0;const g=mg;try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.1)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},600)}
-const btn=document.createElement("button");btn.className="btn";btn.id="music";btn.type="button";$("mute").after(btn);
-function sync(){btn.textContent="Music: "+(st.nomusic?"off":"on");const want=armed&&AC&&!st.mute&&!st.nomusic&&!document.hidden&&!$("game").hidden;if(want&&!tm)start();else if(!want&&tm)stop()}
-btn.onclick=()=>{st.nomusic=st.nomusic?0:1;save();sync()};
-document.addEventListener("pointerdown",()=>{if(armed)return;armed=1;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}},true);
-setInterval(sync,400);return{sync}})();
-/* pause every animation when the tab is hidden */
-document.addEventListener("visibilitychange",()=>document.documentElement.classList.toggle("idle",document.hidden));
-if(st.w&&W[st.w]&&location.hash==="#resume")enter(st.w);else pickScreen();
+  const ZONES = ["Easy", "Medium", "Hard"];
+  const zoneOf = (floor) => (floor <= 20 ? 0 : floor <= 40 ? 1 : 2);
+  const isBoss = (floor) => floor % 10 === 0;
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const RANKS = [[150, "Grand Champion"], [100, "Web Wizard"], [60, "Code Knight"], [30, "Tag Apprentice"], [0, "Novice Web Hero"]];
+  const TAUNTS = ["Your code is wrong!", "Ha! Check your spelling!", "You shall not pass!", "Did you close it?", "Bug detected, hero!"];
+  const STARTER = "<!-- Write your code below -->\n";
+  const SKILL = { html: "HTML structure", css: "CSS design", js: "JavaScript behavior" };
+  const TAKEAWAY = {
+    html: "HTML tags give content its structure and meaning.",
+    css: "CSS rules control how elements look and how a page is arranged.",
+    js: "JavaScript runs instructions and responds to events or data.",
+  };
+  const HINT_LABELS = ["Need a hint?", "Show a clearer clue", "Show a worked example", "Hints used"];
+
+  /* ---------- Saved game ---------- */
+  const game = { w: "", tw: { html: { cl: 0, cur: 1 }, css: { cl: 0, cur: 1 }, js: { cl: 0, cur: 1 } }, xp: 0, streak: 0, badges: [], mute: 0 };
+  const saved = store.get(KEY.tower);
+  if (saved) Object.assign(game, saved);
+  else {
+    const old = store.get(KEY.oldTower); // the first version only had an HTML tower
+    if (old) {
+      game.tw.html = { cl: Math.min(FLOORS_PER_TOWER, old.cl || 0), cur: old.cur || 1 };
+      Object.assign(game, { xp: old.xp || 0, streak: old.streak || 0, badges: old.badges || [], mute: old.mute || 0 });
+    }
+  }
+  const total = () => TOWER_KEYS.reduce((n, k) => n + game.tw[k].cl, 0);
+  function save() {
+    store.set(KEY.tower, game);
+    CL.syncMissions(game.tw.html.cl); // the core missions are HTML floors 5, 10 and 15
+    CL.save();
+  }
+
+  const BADGES = [
+    ["First Blood", () => total() >= 1],
+    ["Boss Slayer", () => total() >= 10],
+    ["Perfect x5", () => game.streak >= 5],
+    ["HTML Champion", () => game.tw.html.cl >= 50],
+    ["CSS Champion", () => game.tw.css.cl >= 50],
+    ["JS Champion", () => game.tw.js.cl >= 50],
+    ["Triple Crown", () => total() >= 150],
+  ];
+
+  /* ---------- The floor being played ---------- */
+  let tower = "html";
+  let floor = 1;
+  let hearts = 3;
+  let misses = 0;
+  let busy = false; // an answer is being checked or animated: navigation waits
+  let previewOnly = false; // looking ahead: nothing is recorded
+  let hintLevel = 0;
+  let hintBlocks = [];
+  let lastPreview = null;
+  let previewTimer;
+
+  const editor = CL.editor($("code"));
+  const sound = CL.createSound(() => ({ tower, floor, muted: game.mute, musicOff: game.nomusic, playing: !$("game").hidden }));
+  const stage = CL.createStage({ sound });
+
+  const bringIntoView = (id, block) => $(id).scrollIntoView({ block, behavior: CL.reduced() ? "auto" : "smooth" });
+  /* task, starter code, rules, and (JavaScript only) actions to run before checking */
+  const floorData = () => TOWERS[tower].F[floor - 1];
+
+  /* ---------- Monsters ---------- */
+  function monsterFor(k, n) {
+    const index = TOWERS[k].off + n - 1; // 0 to 149 across the three towers
+    const towerNo = Math.floor(index / FLOORS_PER_TOWER);
+    if (isBoss(n)) return window.MONSTER_BOSSES[towerNo][n / 10 - 1];
+    const pool = window.MONSTER_POOLS[zoneOf(n)];
+    return pool[(n - 1 + towerNo * 5) % pool.length];
+  }
+  /* The floor name keeps its topic word and ends with the real monster's name. */
+  function floorName(k, n) {
+    const monster = window.MONSTERS[monsterFor(k, n)].nm;
+    if (isBoss(n)) return monster;
+    const words = TOWERS[k].N[n - 1].split(" ");
+    return words.length > 1 ? [...words.slice(0, -1), monster].join(" ") : monster;
+  }
+
+  /* ---------- Checking code ----------
+     A rule is a string ("h1", "li>=3", "p~Hello", "a@href~example"), a [RegExp, message] pair,
+     { log: RegExp, m: message } for console output, or a function. Returns what is wrong, or 0. */
+  function problemWith(doc, raw, rule, logs) {
+    if (typeof rule === "function") return rule(doc, raw, logs) || 0;
+    if (Array.isArray(rule)) return rule[0].test(raw) ? 0 : rule[1];
+    if (rule.log) return rule.log.test(logs.join("\n")) ? 0 : rule.m;
+    const [, selector, min, text, attr, attrText] = rule.match(/^([^~@>]+?)(?:>=(\d+)|~(.*)|@(\w+)(?:~(.*))?)?$/);
+    let found;
+    try {
+      found = [...doc.querySelectorAll(selector)];
+    } catch {
+      return 0;
+    }
+    if (min) return found.length >= Number(min) ? 0 : `You need at least ${min} <${selector}> (you have ${found.length}).`;
+    if (text !== undefined) return found.some((el) => el.textContent.toLowerCase().includes(text.toLowerCase())) ? 0 : `The ${selector} should contain the words "${text}".`;
+    if (attr) {
+      const ok = found.some((el) => {
+        const value = el.getAttribute(attr);
+        return value !== null && value.toLowerCase().includes((attrText || "").toLowerCase()) && (attrText !== undefined || value.trim() !== "");
+      });
+      return ok ? 0 : `Give your ${selector} a ${attr} attribute${attrText ? ` containing "${attrText}"` : " with a value"}.`;
+    }
+    return found.length ? 0 : `Add a <${selector.replace(/\[.*/, "")}> element${/\s/.test(selector) ? ` (${selector})` : ""}.`;
+  }
+
+  /* JavaScript runs in a sandboxed frame with no access to this page. The harness sends back the page and console. */
+  const harness = (check, id) =>
+    `<script>/*${id}*/(function(){var L=[],E=null;console.log=console.error=console.warn=console.info=function(){L.push([].slice.call(arguments).map(function(a){try{return typeof a=="object"?JSON.stringify(a):String(a)}catch(e){return String(a)}}).join(" "))};window.onerror=function(m){E=m;return true};addEventListener("load",function(){setTimeout(function(){try{${check || ""}}catch(e){E=E||String(e)}setTimeout(function(){parent.postMessage({id:"${id}",html:document.documentElement.outerHTML,logs:L,err:E},"*")},250)},30)})})()<\/script>`;
+  const sandbox = $("sandbox");
+  const pending = {};
+  let runCount = 0;
+  addEventListener("message", (e) => {
+    const m = e.data;
+    if (m && m.id && pending[m.id] && e.source === sandbox.contentWindow) {
+      pending[m.id](m);
+      delete pending[m.id];
+    }
+  });
+  function runJS(code, check) {
+    return new Promise((resolve) => {
+      const id = "r" + ++runCount;
+      pending[id] = resolve;
+      setTimeout(() => {
+        if (!pending[id]) return;
+        delete pending[id];
+        resolve({ timeout: true, logs: [], err: null, html: "" });
+      }, 3000);
+      sandbox.srcdoc = harness(check, id) + code;
+    });
+  }
+  function showConsole(result) {
+    const out = $("console");
+    out.textContent = ((result.logs || []).join("\n") || "(no console output)") + (result.err ? "\nError: " + result.err : "");
+    out.classList.toggle("is-error", Boolean(result.err));
+  }
+  let liveRun = 0;
+  async function runLive() {
+    const mine = ++liveRun;
+    const code = $("code").value;
+    if (INFINITE_LOOP.test(code)) return showConsole({ logs: [], err: "while(true) or for(;;) never stops." });
+    const result = await runJS(code, "");
+    if (mine === liveRun) showConsole(result);
+  }
+
+  /* The first thing wrong with the learner's code, or 0 when the floor is solved. */
+  async function judge(quiet) {
+    const [, , rules, check] = floorData();
+    const raw = $("code").value;
+    const parse = (html) => new DOMParser().parseFromString(html, "text/html");
+    let doc;
+    let logs = [];
+    if (tower === "js") {
+      if (INFINITE_LOOP.test(raw)) return "Careful: while(true) or for(;;) never stops. Add a way to end the loop.";
+      const result = await runJS(raw, check);
+      if (!quiet) showConsole(result);
+      if (result.timeout) return "Your code took too long. Check for a loop that never ends.";
+      if (result.err) return "Error in your code: " + result.err;
+      doc = parse(result.html);
+      logs = result.logs;
+    } else doc = parse(raw);
+    for (const rule of rules) {
+      const problem = problemWith(doc, raw, rule, logs);
+      if (problem) return problem;
+    }
+    return 0;
+  }
+
+  /* ---------- Screen updates ---------- */
+  function feedback(message, kind = "") {
+    $("feedback").textContent = message;
+    $("feedback").className = "feedback" + (kind ? " is-" + kind : "");
+  }
+
+  function refreshPreview() {
+    if (tower === "js") return runLive();
+    const code = $("code").value;
+    if (code === lastPreview) return;
+    lastPreview = code;
+    $("preview").srcdoc = code;
+  }
+
+  function drawStats() {
+    const cleared = game.tw[tower].cl;
+    $("rank").textContent = RANKS.find(([min]) => total() >= min)[1];
+    $("stat").textContent = `${TOWERS[tower].n}: ${cleared} of ${FLOORS_PER_TOWER} cleared, ${ZONES[zoneOf(Math.min(FLOORS_PER_TOWER, cleared + 1))]} zone${game.streak > 1 ? `, streak x${game.streak}` : ""}`;
+    $("xpText").textContent = `${game.xp} XP, level ${1 + Math.floor(game.xp / 200)}`;
+    $("xpBar").style.width = (game.xp % 200) / 2 + "%";
+    $("badges").innerHTML = BADGES.map(([name]) => `<li class="${game.badges.includes(name) ? "on" : ""}">${name}</li>`).join("");
+    $("mute").textContent = "Sound: " + (game.mute ? "off" : "on");
+    $("music").textContent = "Music: " + (game.nomusic ? "off" : "on");
+    $("hearts").innerHTML = [0, 1, 2].map((i) => `<i class="${i < hearts ? "" : "x"}"></i>`).join("");
+    $("hearts").setAttribute("aria-label", `${hearts} of 3 hearts left`);
+    [...$("map").children].forEach((button, i) => {
+      const n = i + 1;
+      const status = n <= cleared ? "done" : n === cleared + 1 ? "next" : "preview";
+      button.className = status + (n === floor ? " here" : "");
+      button.title = `Floor ${n}, ${status === "done" ? "completed" : status === "next" ? "next quest" : "preview (clear earlier floors to unlock)"}`;
+      button.setAttribute("aria-label", button.title);
+    });
+  }
+
+  function resetHints() {
+    hintLevel = 0;
+    hintBlocks = [];
+    $("hints").hidden = true;
+    $("hints").innerHTML = "";
+    $("hint").textContent = HINT_LABELS[0];
+  }
+
+  function loadFloor(n, entering) {
+    resetHints();
+    floor = clamp(n, 1, FLOORS_PER_TOWER);
+    previewOnly = floor > game.tw[tower].cl + 1;
+    game.tw[tower].cur = floor;
+    hearts = 3;
+    misses = 0;
+    busy = false;
+
+    const [task, starter] = floorData();
+    const zone = zoneOf(floor);
+    const cleared = floor <= game.tw[tower].cl;
+    const boss = isBoss(floor);
+    clearTimeout(previewTimer);
+    editor.set(starter || STARTER);
+    $("console").textContent = "Console output appears here.";
+    $("console").classList.remove("is-error");
+    lastPreview = null;
+    refreshPreview();
+
+    stage.setFloor({ tower, zone, monster: monsterFor(tower, floor), boss, index: TOWERS[tower].off + floor - 1, cleared, entering });
+    $("arena").dataset.rank = [30, 60, 100, 150].filter((min) => total() >= min).length;
+    $("floorLabel").textContent = "Floor " + floor;
+    $("zone").textContent = ZONES[zone];
+    $("zone").dataset.zone = zone;
+    $("monsterName").textContent = floorName(tower, floor);
+    $("monsterHp").style.width = cleared ? "0%" : "100%";
+    $("climb").hidden = true;
+    $("attack").disabled = false;
+    if (boss && !cleared) {
+      stage.banner(floor === FLOORS_PER_TOWER ? "FINAL BOSS" : "BOSS FLOOR");
+      sound.beep(110, 0.5, "sawtooth");
+    }
+    $("quest").innerHTML = `<p class="quest__head"><b>${previewOnly ? "Preview floor" : boss ? "Boss floor" : "Quest"}</b><span>${SKILL[tower]}</span></p>
+      <p>${esc(task.replace(/^(BOSS: |FINAL BOSS: )/, ""))}</p>
+      ${previewOnly ? '<p class="quest__preview">Preview mode: explore and test this floor. It will not change your cleared floors or XP.</p>' : ""}`;
+    feedback(cleared ? "You already cleared this floor. Replay it for practice." : "");
+    drawStats();
+    save(); // remember which floor is open
+    /* Do not pop up the on-screen keyboard over the arena on phones. */
+    if (matchMedia("(pointer: fine)").matches) $("code").focus({ preventScroll: true });
+  }
+
+  /* ---------- Attacking ---------- */
+  async function attack() {
+    if (busy || $("attack").disabled) return;
+    busy = true;
+    clearTimeout(previewTimer);
+    /* JavaScript is checked inside the preview frame itself, so a late preview run must not replace it. */
+    if (tower !== "js") refreshPreview();
+    $("attack").disabled = true;
+    bringIntoView("arena", "nearest"); // the button is below the editor: show the fight
+    const problem = await judge(false);
+    if (problem) miss(problem);
+    else win();
+  }
+
+  function miss(problem) {
+    sound.beep(140, 0.2, "sawtooth");
+    misses++;
+    hearts--;
+    const duration = stage.monsterAttack();
+    stage.taunt(pick(TAUNTS));
+    if (hearts > 0) {
+      $("attack").disabled = false;
+      setTimeout(() => (busy = false), duration);
+      const syntax = problem.startsWith("Error in your code") ? "\nCheck brackets, quotes and spelling near the first error." : "";
+      feedback(`Not quite yet. ${problem}${syntax}${misses >= 2 ? "\nStuck? Press the Hint button." : ""}`, "no");
+    } else {
+      game.streak = 0;
+      save();
+      feedback("Defeated! You ran out of hearts, so you go back to Floor 1. Your cleared floors and XP are kept. Tip: press the Hint button if you are stuck.", "no");
+      setTimeout(() => {
+        stage.heroDies();
+        stage.taunt("Hahaha! Go back!");
+      }, duration + 100);
+      setTimeout(() => {
+        sound.beep(196, 0.5, "sawtooth");
+        loadFloor(1);
+        save();
+        toast("Back to Floor 1. Try again!");
+      }, duration + 1900);
+    }
+    drawStats();
+  }
+
+  function win() {
+    const hit = stage.heroAttack(); // ms until the blow lands
+    sound.beep(300, 0.1);
+    const boss = isBoss(floor);
+    const firstClear = floor > game.tw[tower].cl && !previewOnly;
+    const xp = firstClear ? 10 + zoneOf(floor) * 10 + (boss ? 40 : 0) + (misses ? 0 : 10) : 0;
+    if (firstClear) game.streak = misses ? 0 : game.streak + 1;
+    const streakBonus = firstClear && !misses ? Math.min(game.streak, 5) * 5 : 0;
+
+    setTimeout(() => {
+      $("monsterHp").style.width = "0%";
+      stage.damage(100 + floor * 5);
+      stage.taunt(boss ? "Impossible!" : "Noooo!");
+      stage.monsterDies();
+      if (boss) stage.impact(true);
+    }, hit + 150);
+    setTimeout(stage.heroSpeak, hit + 800);
+    setTimeout(() => {
+      if (firstClear) {
+        game.tw[tower].cl = floor;
+        game.xp += xp + streakBonus;
+        BADGES.forEach(([name, earned]) => {
+          if (game.badges.includes(name) || !earned()) return;
+          game.badges.push(name);
+          setTimeout(() => toast("Badge unlocked: " + name), 900);
+        });
+        save();
+      }
+      sound.fanfare();
+      drawStats();
+      const learned = floorData()[0].split(/(?<=\.) /)[0].replace(/^(BOSS: |FINAL BOSS: )/, "");
+      if (previewOnly) feedback(`Preview complete! You tested ${floorName(tower, floor)}. Your cleared floors and XP were not changed.`, "ok");
+      else if (floor === FLOORS_PER_TOWER) feedback(`LEGEND! You cleared all 50 floors of the ${TOWERS[tower].n} and beat ${floorName(tower, floor)}!`, "ok");
+      else feedback(`Floor cleared! ${xp ? `+${xp + streakBonus} XP${misses ? "" : " (perfect bonus)"}. ` : ""}You learned: ${learned} ${TAKEAWAY[tower]}`, "ok");
+      if (floor < FLOORS_PER_TOWER && !previewOnly) $("climb").hidden = false;
+      busy = false;
+    }, hit + 900);
+  }
+
+  /* ---------- Hints: a nudge, then what is missing, then a worked answer ---------- */
+  async function hint() {
+    if (busy || hintLevel >= 3) return;
+    const texts = window.HINTS && window.HINTS[tower] && window.HINTS[tower][floor - 1];
+    if (!texts) return feedback("Read the quest again, one small step at a time.", "ok");
+    const [nudge, answer] = texts;
+    hintLevel++;
+    if (hintLevel === 1) hintBlocks.push(`<p><b>Hint 1.</b> ${esc(nudge)}</p>`);
+    else if (hintLevel === 2) {
+      busy = true;
+      const problem = await judge(true);
+      busy = false;
+      hintBlocks.push(`<p><b>Hint 2. Here is what your code needs next:</b> ${problem ? esc(problem) : "Your code looks complete. Press Attack!"}</p>`);
+    } else {
+      const where = tower === "css" && !/<style>/.test(answer) ? "Add this inside your style tag" : tower === "js" ? "Add this inside your script tag" : "Write this";
+      hintBlocks.push(`<p><b>Answer.</b> ${where}. Try typing it yourself so you remember it next time:</p><pre>${esc(answer)}</pre>`);
+    }
+    $("hints").innerHTML = hintBlocks.join("");
+    $("hints").hidden = false;
+    $("hint").textContent = HINT_LABELS[hintLevel];
+    sound.beep(520, 0.08, "triangle");
+  }
+
+  /* ---------- Choosing a tower and a hero ---------- */
+  window.HERO_ART = () => stage.heroPreview("sword");
+
+  window.SFX = sound.beep;
+  /* A blip when pointing at a tower or hero card, and two notes when choosing it. */
+  $("cards").addEventListener("pointerover", (e) => {
+    const card = e.target.closest(".tower-card");
+    if (card && !card.contains(e.relatedTarget) && navigator.userActivation?.hasBeenActive) sound.beep(520, 0.05, "triangle");
+  });
+  $("cards").addEventListener("click", (e) => {
+    if (!e.target.closest(".tower-card")) return;
+    sound.beep(392, 0.08);
+    setTimeout(() => sound.beep(587, 0.12), 80);
+  });
+
+  function showTowers() {
+    $("pick").hidden = false;
+    $("game").hidden = true;
+    $("cards").innerHTML = TOWER_KEYS.map((k) => {
+      const cleared = game.tw[k].cl;
+      return `<button type="button" class="tower-card" data-tower="${k}" data-lang="${k}">
+        <canvas class="keep" width="96" height="150" data-k="${k}" data-cl="${cleared}" aria-hidden="true"></canvas><span class="chip" data-lang="${k}">${TOWERS[k].tag}</span><b class="tower-card__name">${TOWERS[k].n}</b><span>${TOWERS[k].d}</span>
+        <span>${cleared} of ${FLOORS_PER_TOWER} floors${cleared >= FLOORS_PER_TOWER ? ", cleared!" : ""}</span><progress max="${FLOORS_PER_TOWER}" value="${cleared}"></progress></button>`;
+    }).join("");
+  }
+  function showHeroes(k) {
+    $("cards").innerHTML =
+      Object.entries(stage.heroes)
+        .map(
+          ([id, hero]) => `<button type="button" class="tower-card tower-card--hero" data-hero="${id}" data-tower="${k}">
+            <span class="tower-card__art">${stage.heroPreview(id)}</span><b class="tower-card__name">${hero.name}</b><span>${hero.about}</span></button>`
+        )
+        .join("") + '<button type="button" class="btn pick__back" data-back>Back to towers</button>';
+  }
+
+  function enterTower(k) {
+    tower = k;
+    game.w = k;
+    stage.setWeapon(game.wp || "sword");
+    $("pick").hidden = true;
+    $("game").hidden = false;
+    const js = k === "js";
+    $("preview").hidden = js;
+    sandbox.hidden = $("console").hidden = $("run").hidden = !js;
+    $("mapTitle").textContent = `${TOWERS[k].n} map`;
+    $("map").innerHTML = Array.from(
+      { length: FLOORS_PER_TOWER },
+      (_, i) => `<button type="button" data-zone="${zoneOf(i + 1)}" data-floor="${i + 1}">${i + 1}</button>`
+    ).join("");
+    loadFloor(Math.min(game.tw[k].cur, game.tw[k].cl + 1, FLOORS_PER_TOWER));
+    bringIntoView("game", "start");
+  }
+
+  /* ---------- Controls ---------- */
+  $("cards").addEventListener("click", (e) => {
+    if (e.target.closest("[data-back]")) return showTowers();
+    const card = e.target.closest(".tower-card");
+    if (!card) return;
+    if (card.dataset.hero) {
+      game.wp = card.dataset.hero;
+      enterTower(card.dataset.tower);
+    } else showHeroes(card.dataset.tower);
+  });
+  $("attack").addEventListener("click", attack);
+  $("run").addEventListener("click", () => busy || runLive());
+  $("hint").addEventListener("click", hint);
+  $("climb").addEventListener("click", () => {
+    if (busy) return;
+    busy = true;
+    $("climb").hidden = true;
+    sound.beep(330, 0.15);
+    stage.climb();
+    bringIntoView("game", "start");
+    setTimeout(() => loadFloor(floor + 1, true), CL.reduced() ? 0 : 800);
+  });
+  $("reset").addEventListener("click", () => {
+    if (busy) return;
+    editor.set(floorData()[1] || STARTER);
+    lastPreview = null;
+    refreshPreview();
+  });
+  $("changeTower").addEventListener("click", () => {
+    if (busy) return;
+    save();
+    showTowers();
+  });
+  $("mute").addEventListener("click", () => {
+    game.mute = game.mute ? 0 : 1;
+    save();
+    drawStats();
+    sound.sync();
+  });
+  $("music").addEventListener("click", () => {
+    game.nomusic = game.nomusic ? 0 : 1;
+    save();
+    drawStats();
+    sound.sync();
+  });
+  $("map").addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (button && !busy) loadFloor(Number(button.dataset.floor));
+  });
+  $("code").addEventListener("input", () => {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => busy || refreshPreview(), 450);
+  });
+  $("code").addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      attack();
+    }
+  });
+  /* Pause the sprite animations while the tab is hidden. */
+  document.addEventListener("visibilitychange", () => document.documentElement.classList.toggle("is-tab-hidden", document.hidden));
+
+  if (game.w && TOWERS[game.w] && location.hash === "#resume") enterTower(game.w);
+  else showTowers();
+})();
+
+/* Bring a newly opened hint into view, above the button bar. */
+document.getElementById("hint")?.addEventListener("click", () =>
+  setTimeout(() => {
+    const box = document.getElementById("hints");
+    if (!box.hidden) box.scrollIntoView({ block: "center" });
+  })
+);
+
+/* Opening story: once on the first visit, then from its button. */
+(function () {
+  const again = document.getElementById("storyAgain");
+  if (!again) return;
+  let seen;
+  try { seen = localStorage.getItem("codelearn-story"); } catch (e) {}
+  const play = () => playStory(HERO_ART());
+  again.addEventListener("click", play);
+  if (!seen && !document.getElementById("pick").hidden) play();
 })();
