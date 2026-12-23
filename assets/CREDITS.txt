@@ -1,5 +1,5 @@
 Pixel art used in Code Quest:
-- Tiny RPG Character Asset Pack (Free Soldier & Orc, v2.0): hero and monster sprites.
+- Heroes (assets/heroes) by LuizMelo, CC0 1.0: Hero Knight (https://luizmelo.itch.io/hero-knight), Huntress 2 (https://luizmelo.itch.io/huntress-2), Wizard Pack (https://luizmelo.itch.io/wizard-pack).
 - Tiny RPG Character Asset Pack 02 (Free Demon_A & Blood Monster_A): the Demon and Blood Monster enemies.
 - Magic VFX Pack 1 (Sample) (c) 2026 Thundersnow Pixel: Impact and Whirlwind effects.
 - Nature Landscapes Free Pixel Art (CraftPix, https://craftpix.net/file-licenses/): background scenes for the towers. Credit required.
